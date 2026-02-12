@@ -1,0 +1,89 @@
+/* Leaflet Map Custom Styles */
+
+/* Ensure map container doesn't overflow */
+.leaflet-container {
+  z-index: 1;
+}
+
+/* Map controls should be below modals */
+.leaflet-control-container {
+  z-index: 800 !important;
+}
+
+/* Popups should be above map but below modals */
+.leaflet-popup-pane {
+  z-index: 900 !important;
+}
+
+/* Custom marker styles */
+.custom-marker {
+  background: transparent;
+  border: none;
+}
+
+/* Fix for marker icon positioning */
+.leaflet-marker-icon {
+  margin-left: -15px !important;
+  margin-top: -30px !important;
+}
+
+/* Smooth transitions for markers */
+.leaflet-marker-icon {
+  transition: transform 0.2s ease;
+}
+
+.leaflet-marker-icon:hover {
+  transform: scale(1.1);
+  z-index: 1000 !important;
+}
+
+/* Popup styling improvements */
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  min-width: 200px;
+}
+
+/* Remove default popup tip shadow */
+.leaflet-popup-tip {
+  box-shadow: none;
+}
+
+/* Ensure attribution is at the bottom */
+.leaflet-control-attribution {
+  z-index: 800 !important;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Pulse animation for active status */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

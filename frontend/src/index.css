@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #1F2937;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Ensure all interactive elements meet minimum touch target size */
+button,
+a,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  min-height: 44px;
+}
+
+/* Primary button styles */
+.btn-primary {
+  @apply bg-red-600 text-white py-3 px-6 rounded-lg shadow-md hover:bg-red-700 hover:shadow-lg transition-all font-semibold;
+  min-height: 60px;
+}
+
+/* Secondary button styles */
+.btn-secondary {
+  @apply bg-gray-200 text-gray-800 py-3 px-6 rounded-lg shadow-md hover:bg-gray-300 hover:shadow-lg transition-all font-semibold;
+  min-height: 60px;
+}
+
+/* Responsive grid utilities */
+@media (min-width: 768px) {
+  .grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
