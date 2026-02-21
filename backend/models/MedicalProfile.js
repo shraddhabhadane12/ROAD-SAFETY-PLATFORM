@@ -12,6 +12,10 @@ const medicalProfileSchema = new mongoose.Schema({
     required: true,
     enum: ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']
   },
+  profilePhoto: {
+    type: String, // Base64 encoded image
+    required: false
+  },
   allergies: {
     type: [String],
     default: []
@@ -35,13 +39,18 @@ const medicalProfileSchema = new mongoose.Schema({
         required: true,
         match: /^[0-9]{10}$/
       },
+      countryCode: {
+        type: String,
+        default: '+91',
+        match: /^\+[0-9]{1,4}$/
+      },
       relationship: {
         type: String,
         required: true
       }
     }],
     validate: {
-      validator: function(contacts) {
+      validator: function (contacts) {
         return contacts.length >= 1 && contacts.length <= 5;
       },
       message: 'Emergency contacts must have at least 1 and at most 5 contacts'

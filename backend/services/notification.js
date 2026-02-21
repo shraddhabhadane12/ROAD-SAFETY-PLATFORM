@@ -112,7 +112,7 @@ async function notifyContacts(report, contacts) {
     
     // Prepare recipients for bulk SMS
     const recipients = contacts.map(contact => ({
-      phone: contact.phone,
+      phone: `${contact.countryCode || '+91'}${contact.phone}`, // Use stored country code or default to +91
       name: contact.name
     }));
     

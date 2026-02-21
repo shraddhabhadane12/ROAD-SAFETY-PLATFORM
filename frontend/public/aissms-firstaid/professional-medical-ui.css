@@ -1,0 +1,1054 @@
+/* ===================================
+   PROFESSIONAL MEDICAL UI
+   Serious, Clean, Trustworthy Design
+   =================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Professional Medical Colors */
+    --emergency-red: #10b981;
+    --emergency-red-dark: #8b0000;
+    --medical-blue: #003d82;
+    --medical-blue-light: #0066cc;
+    --clinical-white: #ffffff;
+    --clinical-gray: #f5f7fa;
+    --text-primary: #1a1a1a;
+    --text-secondary: #4a5568;
+    --border-color: #e2e8f0;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+
+    /* Typography */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+    /* Spacing */
+    --spacing-unit: 8px;
+
+    /* Shadows - Subtle and Professional */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+    /* Transitions */
+    --transition: all 0.2s ease;
+}
+
+/* ===================================
+   BASE STYLES
+   =================================== */
+
+body {
+    font-family: var(--font-primary);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--clinical-gray);
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ===================================
+   HEADER - Professional Medical
+   =================================== */
+
+.header {
+    background: var(--clinical-white);
+    border-bottom: 3px solid var(--emergency-red);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-md);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo-icon {
+    font-size: 32px;
+    filter: none;
+}
+
+.logo h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+/* ===================================
+   NAVIGATION - Clean & Professional
+   =================================== */
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.language-selector {
+    display: flex;
+    gap: 8px;
+    background: var(--clinical-gray);
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.lang-btn {
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.lang-btn:hover {
+    background: var(--clinical-white);
+    color: var(--text-primary);
+}
+
+.lang-btn.active {
+    background: var(--emergency-red);
+    color: var(--clinical-white);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+
+.nav-menu a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 8px 0;
+    transition: var(--transition);
+    border-bottom: 2px solid transparent;
+}
+
+.nav-menu a:hover {
+    color: var(--emergency-red);
+    border-bottom-color: var(--emergency-red);
+}
+
+/* ===================================
+   HERO SECTION - Professional
+   =================================== */
+
+.hero {
+    background: linear-gradient(180deg, var(--clinical-white) 0%, var(--clinical-gray) 100%);
+    padding: 80px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    color: var(--text-secondary);
+    margin-bottom: 48px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-bottom: 48px;
+}
+
+.stat {
+    text-align: center;
+    padding: 32px;
+    background: var(--clinical-white);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    min-width: 160px;
+    transition: var(--transition);
+}
+
+.stat:hover {
+    border-color: var(--emergency-red);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-number {
+    display: block;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--emergency-red);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.hero-cta {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* ===================================
+   BUTTONS - Medical Professional
+   =================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: pointer;
+    border: 2px solid transparent;
+    letter-spacing: 0.01em;
+}
+
+.btn-primary {
+    background: var(--emergency-red);
+    color: var(--clinical-white);
+    border-color: var(--emergency-red);
+}
+
+.btn-primary:hover {
+    background: var(--emergency-red-dark);
+    border-color: var(--emergency-red-dark);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: var(--clinical-white);
+    color: var(--emergency-red);
+    border-color: var(--emergency-red);
+}
+
+.btn-secondary:hover {
+    background: var(--emergency-red);
+    color: var(--clinical-white);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.btn-outline:hover {
+    background: var(--clinical-white);
+    border-color: var(--emergency-red);
+    color: var(--emergency-red);
+}
+
+/* ===================================
+   ALERT BANNER - Professional
+   =================================== */
+
+.alert-banner {
+    background: var(--emergency-red);
+    color: var(--clinical-white);
+    padding: 16px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.alert-banner p {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.alert-banner strong {
+    font-weight: 800;
+}
+
+/* ===================================
+   MANUALS SECTION
+   =================================== */
+
+.manuals-section {
+    padding: 80px 0;
+    background: var(--clinical-gray);
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 800;
+    text-align: center;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+    font-size: 18px;
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 64px;
+    font-weight: 500;
+}
+
+.manuals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 32px;
+}
+
+/* ===================================
+   MANUAL CARDS - Professional Medical
+   =================================== */
+
+.manual-card {
+    background: var(--clinical-white);
+    border-radius: 8px;
+    padding: 32px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    position: relative;
+}
+
+.manual-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--emergency-red);
+    border-radius: 8px 8px 0 0;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.manual-card:hover {
+    border-color: var(--emergency-red);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.manual-card:hover::before {
+    opacity: 1;
+}
+
+.manual-icon {
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 20px;
+    filter: grayscale(20%);
+}
+
+.manual-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    text-align: center;
+    letter-spacing: -0.01em;
+}
+
+.manual-description {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.manual-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.tag {
+    padding: 6px 14px;
+    background: var(--clinical-gray);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.video-links {
+    margin: 20px 0;
+    padding: 20px;
+    background: var(--clinical-gray);
+    border-radius: 6px;
+    border-left: 3px solid var(--emergency-red);
+}
+
+.video-links p {
+    font-weight: 700;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.video-links a {
+    display: block;
+    color: var(--medical-blue);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.video-links a:hover {
+    background: var(--clinical-white);
+    color: var(--emergency-red);
+}
+
+/* ===================================
+   QUICK REFERENCE SECTION
+   =================================== */
+
+.quick-reference-section {
+    padding: 80px 0;
+    background: var(--clinical-white);
+}
+
+.quick-ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.quick-ref-card {
+    background: var(--clinical-gray);
+    padding: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.quick-ref-card:hover {
+    border-color: var(--emergency-red);
+    box-shadow: var(--shadow-md);
+}
+
+.quick-ref-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--emergency-red);
+}
+
+.quick-ref-card ul {
+    list-style: none;
+}
+
+.quick-ref-card li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.quick-ref-card li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--emergency-red);
+    font-weight: bold;
+}
+
+.quick-ref-card strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+/* ===================================
+   ABOUT SECTION
+   =================================== */
+
+.about-section {
+    padding: 80px 0;
+    background: var(--clinical-gray);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 32px;
+}
+
+.about-card {
+    background: var(--clinical-white);
+    padding: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.about-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+}
+
+.about-card p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* ===================================
+   CONTACTS SECTION
+   =================================== */
+
+.contacts-section {
+    padding: 80px 0;
+    background: var(--clinical-white);
+}
+
+.contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.contact-card {
+    background: var(--clinical-gray);
+    padding: 24px;
+    border-radius: 6px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.contact-card:hover {
+    border-color: var(--emergency-red);
+    box-shadow: var(--shadow-md);
+}
+
+.contact-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.contact-number {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--emergency-red);
+    margin: 12px 0;
+    font-family: var(--font-mono);
+}
+
+.contact-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+/* ===================================
+   FOOTER
+   =================================== */
+
+.footer {
+    background: var(--text-primary);
+    color: var(--clinical-white);
+    padding: 48px 0 24px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 48px;
+    margin-bottom: 32px;
+}
+
+.footer-section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.footer-section p,
+.footer-section li {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.8;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-section a:hover {
+    color: var(--clinical-white);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ===================================
+   MODAL
+   =================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background: var(--clinical-white);
+    max-width: 900px;
+    margin: 40px auto;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    max-height: calc(100vh - 80px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.modal-close:hover {
+    background: var(--clinical-gray);
+    color: var(--emergency-red);
+}
+
+.modal-body {
+    padding: 32px;
+    overflow-y: auto;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN - MOBILE OPTIMIZED
+   =================================== */
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .manuals-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 24px;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+
+    /* Header - Mobile */
+    .header {
+        padding: 12px 0;
+    }
+
+    .logo h1 {
+        font-size: 16px;
+    }
+
+    .logo-icon {
+        font-size: 24px;
+    }
+
+    .nav {
+        gap: 16px;
+    }
+
+    .language-selector {
+        padding: 2px;
+        gap: 4px;
+    }
+
+    .lang-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .nav-menu {
+        display: none;
+    }
+
+    /* Hero - Mobile */
+    .hero {
+        padding: 40px 0;
+    }
+
+    .hero-title {
+        font-size: 28px;
+        margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+        margin-bottom: 32px;
+    }
+
+    .hero-stats {
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 32px;
+    }
+
+    .stat {
+        padding: 20px;
+        min-width: 100%;
+    }
+
+    .stat-number {
+        font-size: 36px;
+    }
+
+    .hero-cta {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 16px 24px;
+        font-size: 16px;
+    }
+
+    /* Alert Banner - Mobile */
+    .alert-banner p {
+        font-size: 14px;
+        padding: 0 8px;
+    }
+
+    /* Sections - Mobile */
+    .manuals-section,
+    .quick-reference-section,
+    .about-section,
+    .contacts-section {
+        padding: 40px 0;
+    }
+
+    .section-title {
+        font-size: 24px;
+        margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+        font-size: 15px;
+        margin-bottom: 32px;
+    }
+
+    /* Manual Cards - Mobile */
+    .manuals-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .manual-card {
+        padding: 24px;
+    }
+
+    .manual-icon {
+        font-size: 40px;
+        margin-bottom: 16px;
+    }
+
+    .manual-title {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .manual-description {
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+
+    .manual-tags {
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+
+    .tag {
+        padding: 4px 10px;
+        font-size: 11px;
+    }
+
+    .video-links {
+        padding: 16px;
+        margin: 16px 0;
+    }
+
+    .video-links p {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .video-links a {
+        font-size: 13px;
+        padding: 6px 10px;
+        margin-bottom: 6px;
+    }
+
+    /* Quick Reference - Mobile */
+    .quick-ref-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .quick-ref-card {
+        padding: 20px;
+    }
+
+    .quick-ref-card h3 {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+    .quick-ref-card li {
+        font-size: 13px;
+    }
+
+    /* About Section - Mobile */
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .about-card {
+        padding: 24px;
+    }
+
+    .about-card h3 {
+        font-size: 18px;
+    }
+
+    .about-card p {
+        font-size: 14px;
+    }
+
+    /* Contacts - Mobile */
+    .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .contact-card {
+        padding: 20px;
+    }
+
+    .contact-card h3 {
+        font-size: 14px;
+    }
+
+    .contact-number {
+        font-size: 28px;
+        margin: 10px 0;
+    }
+
+    .contact-card p {
+        font-size: 12px;
+    }
+
+    /* Footer - Mobile */
+    .footer {
+        padding: 32px 0 16px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin-bottom: 24px;
+    }
+
+    .footer-section h3 {
+        font-size: 14px;
+    }
+
+    .footer-section p,
+    .footer-section li {
+        font-size: 13px;
+    }
+
+    .footer-bottom p {
+        font-size: 12px;
+    }
+
+    /* Modal - Mobile */
+    .modal-content {
+        margin: 20px;
+        max-height: calc(100vh - 40px);
+    }
+
+    .modal-header {
+        padding: 16px 20px;
+    }
+
+    .modal-header h2 {
+        font-size: 18px;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 12px;
+    }
+
+    .hero-title {
+        font-size: 24px;
+    }
+
+    .hero-subtitle {
+        font-size: 14px;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+
+    .manual-card {
+        padding: 20px;
+    }
+
+    .btn {
+        padding: 14px 20px;
+        font-size: 15px;
+    }
+}
+
+/* Landscape mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .hero {
+        padding: 30px 0;
+    }
+
+    .hero-stats {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .stat {
+        min-width: calc(50% - 8px);
+    }
+}
+
+/* Remove all childish animations */
+@keyframes none {
+
+    from,
+    to {
+        transform: none;
+    }
+}

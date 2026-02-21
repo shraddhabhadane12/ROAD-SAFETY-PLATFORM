@@ -1,0 +1,380 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hypothermia & Cold Exposure - Emergency First Aid Training</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <style>
+        .video-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.2);
+            padding: 15px;
+            z-index: 1000;
+            border: 3px solid #3b82f6;
+        }
+        
+        .video-container iframe {
+            width: 100%;
+            height: 225px;
+            border-radius: 10px;
+        }
+        
+        .video-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .video-tab {
+            padding: 8px 12px;
+            background: #dbeafe;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+            color: #1e40af;
+            font-weight: 600;
+        }
+        
+        .video-tab:hover {
+            background: #bfdbfe;
+            transform: translateY(-2px);
+        }
+        
+        .video-tab.active {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .content-wrapper {
+            margin-right: 440px;
+        }
+        
+        .cold-card {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+            border-left: 5px solid #3b82f6;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        .snowflake-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .warning-box {
+            background: #eff6ff;
+            border: 2px solid #2563eb;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        .step-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .step-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+        }
+        
+        @media (max-width: 1200px) {
+            .video-container {
+                position: relative;
+                top: 0;
+                right: 0;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            .content-wrapper {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#10b981,#34d399);z-index:9999;transition:width 0.1s ease;"></div>
+
+    <!-- Floating Emergency Button -->
+    <a href="tel:112" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 4px 20px rgba(239,68,68,0.5);" aria-label="Call 112 Emergency">
+         Call 112
+    </a>
+
+    <div class="video-container">
+        <div class="video-tabs">
+            <button class="video-tab active" onclick="changeVideo('FvW82-YzFnk')">Basics</button>
+            <button class="video-tab" onclick="changeVideo('pMSbs08fnU4')">Treatment</button>
+            <button class="video-tab" onclick="changeVideo('M3X8rgtpWWM')">Explained</button>
+            <button class="video-tab" onclick="changeVideo('lRpOxGUcQDo')">Cold Water</button>
+            <button class="video-tab" onclick="changeVideo('qN2x9J1xxGk')">Cold Weather</button>
+            <button class="video-tab" onclick="changeVideo('HwR9L0NgAuo')">Frostbite</button>
+        </div>
+        <iframe id="trainingVideo" src="https://www.youtube.com/embed/FvW82-YzFnk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <div class="content-wrapper">
+        <header>
+            <h1>❄️ Hypothermia & Cold Exposure Emergency Response</h1>
+            <p class="subtitle">Life-Saving First Aid for Cold-Related Emergencies</p>
+        </header>
+
+        <div class="warning-box">
+            <h2>🚨 LIFE-THREATENING EMERGENCY</h2>
+            <p><strong>Hypothermia occurs when body temperature drops below 35°C (95°F). Severe hypothermia can cause cardiac arrest and death. Gradual rewarming is critical!</strong></p>
+        </div>
+
+        <div class="cold-card">
+            <div class="snowflake-icon">❄️</div>
+            <h2>RECOGNIZING HYPOTHERMIA STAGES</h2>
+            
+            <div class="step-card">
+                <h3>🌡️ MILD HYPOTHERMIA (32-35°C / 90-95°F)</h3>
+                <ul>
+                    <li>Shivering (body's attempt to generate heat)</li>
+                    <li>Cold, pale skin</li>
+                    <li>Numbness in extremities</li>
+                    <li>Confusion and poor judgment</li>
+                    <li>Slurred speech</li>
+                    <li>Fatigue</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>⚠️ MODERATE HYPOTHERMIA (28-32°C / 82-90°F)</h3>
+                <ul>
+                    <li>Violent shivering OR shivering stops</li>
+                    <li>Increased confusion</li>
+                    <li>Drowsiness</li>
+                    <li>Slow, shallow breathing</li>
+                    <li>Weak pulse</li>
+                    <li>Loss of coordination</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🚨 SEVERE HYPOTHERMIA (<28°C / <82°F) - CRITICAL</h3>
+                <ul>
+                    <li>No shivering</li>
+                    <li>Unconsciousness</li>
+                    <li>Barely detectable pulse</li>
+                    <li>Very slow breathing</li>
+                    <li>Dilated pupils</li>
+                    <li>Appears dead (but may be revivable)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cold-card">
+            <h2>🚑 HYPOTHERMIA EMERGENCY PROTOCOL</h2>
+            
+            <div class="step-card">
+                <h3>📞 Step 1: Call Emergency (Immediately)</h3>
+                <ul>
+                    <li><strong>India: 108 / 102</strong></li>
+                    <li>State: "Hypothermia emergency"</li>
+                    <li>Provide exact location</li>
+                    <li>Describe victim's condition</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🏠 Step 2: Move to Warm Environment</h3>
+                <ul>
+                    <li>Move victim indoors or to sheltered area</li>
+                    <li>Handle VERY GENTLY - rough movement can trigger cardiac arrest</li>
+                    <li>Keep victim horizontal</li>
+                    <li>Remove wet clothing carefully</li>
+                    <li>Insulate from cold ground</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🔥 Step 3: Gradual Rewarming (CRITICAL)</h3>
+                <ul>
+                    <li><strong>Warm the CORE first (chest, neck, head, groin)</strong></li>
+                    <li>Cover with dry blankets or clothing</li>
+                    <li>Use body heat (skin-to-skin contact)</li>
+                    <li>Apply warm (NOT hot) compresses to core areas</li>
+                    <li>Do NOT warm extremities first</li>
+                    <li>Do NOT use direct heat (heating pads, hot water)</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>☕ Step 4: Warm Fluids (If Conscious)</h3>
+                <ul>
+                    <li>Give warm (not hot) non-alcoholic beverages</li>
+                    <li>Warm water or warm milk</li>
+                    <li>Small sips only</li>
+                    <li><strong>DO NOT give fluids if unconscious</strong></li>
+                    <li>Avoid alcohol and caffeine</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>👁️ Step 5: Monitor Vital Signs</h3>
+                <ul>
+                    <li>Check breathing continuously</li>
+                    <li>Monitor pulse (may be very weak)</li>
+                    <li>Watch for cardiac arrest</li>
+                    <li>Be prepared to perform CPR</li>
+                    <li>Continue warming until help arrives</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>❌ NEVER DO THESE:</h3>
+                <ul>
+                    <li>❌ Do NOT rub or massage the person</li>
+                    <li>❌ Do NOT apply direct heat (heating pad, hot bath)</li>
+                    <li>❌ Do NOT give alcohol</li>
+                    <li>❌ Do NOT warm extremities first</li>
+                    <li>❌ Do NOT assume person is dead (hypothermia can mimic death)</li>
+                    <li>❌ Do NOT rewarm too quickly</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cold-card">
+            <h2>🧊 FROSTBITE RECOGNITION & CARE</h2>
+            
+            <div class="step-card">
+                <h3>Signs of Frostbite:</h3>
+                <ul>
+                    <li>White or grayish-yellow skin</li>
+                    <li>Skin feels unusually firm or waxy</li>
+                    <li>Numbness</li>
+                    <li>Blistering (in severe cases)</li>
+                    <li>Most common: fingers, toes, nose, ears, cheeks</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>Frostbite First Aid:</h3>
+                <ul>
+                    <li>Move to warm area</li>
+                    <li>Immerse in warm (NOT hot) water (37-39°C / 98-102°F)</li>
+                    <li>Do NOT rub frostbitten area</li>
+                    <li>Protect from refreezing</li>
+                    <li>Seek medical care immediately</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cold-card">
+            <h2>🇮🇳 India-Specific Cold Safety</h2>
+            
+            <div class="step-card">
+                <h3>🌡️ High-Risk Areas:</h3>
+                <ul>
+                    <li>Himalayan regions (Ladakh, Sikkim, Uttarakhand)</li>
+                    <li>High-altitude areas</li>
+                    <li>Northern plains during winter</li>
+                    <li>Cold wave conditions</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>👥 High-Risk Groups:</h3>
+                <ul>
+                    <li>Homeless individuals</li>
+                    <li>Elderly people</li>
+                    <li>Young children</li>
+                    <li>Outdoor workers</li>
+                    <li>Trekkers and mountaineers</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🛡️ Prevention Tips:</h3>
+                <ul>
+                    <li>Dress in layers</li>
+                    <li>Wear hat, gloves, and warm socks</li>
+                    <li>Keep dry - wet clothing increases heat loss</li>
+                    <li>Eat warm meals regularly</li>
+                    <li>Stay active to generate body heat</li>
+                    <li>Avoid alcohol in cold weather</li>
+                    <li>Seek shelter during extreme cold</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <h2>🚑 CALL 108/102 IMMEDIATELY IF:</h2>
+            <ul>
+                <li>✓ Body temperature below 35°C (95°F)</li>
+                <li>✓ Shivering has stopped</li>
+                <li>✓ Confusion or loss of consciousness</li>
+                <li>✓ Slow or weak pulse</li>
+                <li>✓ Shallow breathing</li>
+                <li>✓ Any signs of severe hypothermia</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function changeVideo(videoId) {
+            // Add autoplay parameter to make video play when tab is clicked
+            document.getElementById('trainingVideo').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            
+            document.querySelectorAll('.video-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+    </script>
+
+    <script>
+        // Reading progress bar
+        window.addEventListener('scroll', function() {
+            var el = document.getElementById('reading-progress');
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            el.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        });
+    </script>
+</body>
+</html>

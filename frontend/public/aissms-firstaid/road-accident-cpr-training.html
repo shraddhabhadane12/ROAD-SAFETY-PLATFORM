@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Accident & CPR Training | Interactive Guide</title>
+    <link rel="stylesheet" href="avegen-inspired-ui.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            /* Slate 900 */
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 40px;
+            margin-bottom: 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+            backdrop-filter: blur(12px);
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 3rem;
+            margin-bottom: 16px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            font-size: 1.25rem;
+            font-weight: 400;
+        }
+
+        .emergency-banner {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            padding: 20px 40px;
+            margin-bottom: 60px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            text-align: center;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .info-card {
+            margin-bottom: 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .section {
+            background: transparent;
+            padding: 60px 40px;
+            margin-bottom: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .section-card {
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            color: #ffffff;
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .item-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar-container {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .avatar-card {
+            flex: 1;
+            min-width: 280px;
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            color: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .avatar-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            border-color: #10b981;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .avatar-card:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .avatar-card:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .avatar-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 15px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .avatar-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .avatar-text {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .cpr-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .step-card {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .step-number {
+            background: #10b981;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0 auto 20px;
+        }
+
+        .step-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+
+        .step-description {
+            font-size: 0.95rem;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .video-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .video-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .video-badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+
+        .video-badge.hindi {
+            background: #f59e0b;
+        }
+
+        .animated-demo {
+            background: #f8f9fa;
+            padding: 60px 40px;
+            border-radius: 16px;
+            margin: 40px 0;
+        }
+
+        .demo-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .cpr-animation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .animation-figure {
+            position: relative;
+        }
+
+        .body {
+            width: 150px;
+            height: 250px;
+            background: #fbbf24;
+            border-radius: 50px;
+            position: relative;
+            animation: breathe 2s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+
+            0%,
+            100% {
+                transform: scaleY(1);
+            }
+
+            50% {
+                transform: scaleY(0.95);
+            }
+        }
+
+        .head {
+            width: 80px;
+            height: 80px;
+            background: #f59e0b;
+            border-radius: 50%;
+            position: absolute;
+            top: -40px;
+            left: 35px;
+        }
+
+        .hands {
+            width: 100px;
+            height: 100px;
+            background: #10b981;
+            border-radius: 50%;
+            position: absolute;
+            top: 80px;
+            left: 25px;
+            animation: compress 1s ease-in-out infinite;
+        }
+
+        @keyframes compress {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(20px) scale(1.1);
+            }
+        }
+
+        .compression-indicator {
+            font-size: 3rem;
+            color: #10b981;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .stats-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #10b981;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .back-button:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cpr-animation {
+                flex-direction: column;
+            }
+        }
+
+        /* Mobile Optimization for Dark Theme */
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 12px;
+            }
+
+            header {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .emergency-banner {
+                padding: 16px;
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+
+            .section {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+                margin-bottom: 16px;
+            }
+
+            .avatar-container {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .avatar-card {
+                min-width: 100%;
+                padding: 20px;
+            }
+
+            .avatar-icon {
+                font-size: 3rem;
+            }
+
+            .avatar-title {
+                font-size: 1.3rem;
+            }
+
+            .avatar-text {
+                font-size: 0.95rem;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .step-card {
+                padding: 20px;
+            }
+
+            .step-number {
+                width: 45px;
+                height: 45px;
+                font-size: 1.5rem;
+            }
+
+            .step-title {
+                font-size: 1.1rem;
+            }
+
+            .step-description {
+                font-size: 0.9rem;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .video-card iframe {
+                height: 200px;
+            }
+
+            .animated-demo {
+                padding: 24px;
+            }
+
+            .demo-title {
+                font-size: 1.5rem;
+            }
+
+            .cpr-demo {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .person-figure,
+            .hand-figure {
+                width: 120px;
+                height: 180px;
+            }
+
+            .back-button {
+                width: 100%;
+                text-align: center;
+                padding: 14px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .section {
+                padding: 16px;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            .avatar-card {
+                padding: 16px;
+            }
+
+            .step-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress"
+        style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#10b981,#34d399);z-index:9999;transition:width 0.1s ease;">
+    </div>
+
+    <!-- Floating Emergency Button -->
+    <a href="tel:112"
+        style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 4px 20px rgba(239,68,68,0.5);animation:pulse-ring 2s ease-in-out infinite;"
+        aria-label="Call 112 Emergency">
+        🆘 Call 112
+    </a>
+
+    <div class="container">
+        <header>
+            <h1>🚗 Road Accident & CPR Training</h1>
+            <p class="subtitle">Interactive Visual Guide with Embedded Video Tutorials</p>
+        </header>
+
+        <div class="emergency-banner">
+            <strong>⚠️ EMERGENCY? Call 112 immediately!</strong> This is a training guide. Always seek professional
+            medical help.
+        </div>
+
+        <!-- Animated Avatar Explanations -->
+        <div class="section">
+            <h2 class="section-title">👥 Meet Your CPR Training Guides</h2>
+
+            <div class="avatar-container">
+                <div class="avatar-card">
+                    <div class="avatar-icon">🚑</div>
+                    <div class="avatar-title">Dr. Safety</div>
+                    <div class="avatar-text">
+                        "Hi! I'm Dr. Safety. CPR stands for Cardiopulmonary Resuscitation. It's a life-saving technique
+                        used when someone's heart stops beating. By pushing hard and fast on the chest, you help pump
+                        blood to vital organs until professional help arrives."
+                    </div>
+                </div>
+
+                <div class="avatar-card">
+                    <div class="avatar-icon">💪</div>
+                    <div class="avatar-title">Nurse Action</div>
+                    <div class="avatar-text">
+                        "Hello! I'm Nurse Action. Remember: Push HARD (5-6 cm deep) and FAST (100-120 compressions per
+                        minute). That's about the beat of 'Stayin' Alive' by the Bee Gees. Don't be afraid to push hard
+                        - you can't hurt someone who's already not breathing!"
+                    </div>
+                </div>
+
+                <div class="avatar-card">
+                    <div class="avatar-icon">🎯</div>
+                    <div class="avatar-title">Coach Rescue</div>
+                    <div class="avatar-text">
+                        "Hey there! I'm Coach Rescue. The key to CPR success: Place your hands in the CENTER of the
+                        chest, lock your elbows, and use your body weight. Do 30 compressions, then 2 rescue breaths (if
+                        trained). If not trained, just keep doing compressions!"
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animated CPR Demonstration -->
+        <div class="animated-demo">
+            <h2 class="demo-title">🎬 Live CPR Animation</h2>
+
+            <div class="cpr-animation">
+                <div class="animation-figure">
+                    <div class="body">
+                        <div class="head"></div>
+                        <div class="hands"></div>
+                    </div>
+                </div>
+
+                <div class="compression-indicator">
+                    ⬇️ PUSH ⬇️
+                </div>
+
+                <div class="stats-box">
+                    <div class="stat-number">100-120</div>
+                    <div class="stat-label">Compressions/Min</div>
+                </div>
+
+                <div class="stats-box">
+                    <div class="stat-number">5-6 cm</div>
+                    <div class="stat-label">Depth</div>
+                </div>
+
+                <div class="stats-box">
+                    <div class="stat-number">30:2</div>
+                    <div class="stat-label">Ratio</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CPR Steps -->
+        <div class="section">
+            <h2 class="section-title">📋 CPR Steps - Quick Guide</h2>
+
+            <div class="cpr-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Check Response</div>
+                    <div class="step-description">Tap shoulders and shout "Are you okay?" Check for breathing.</div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Call 112</div>
+                    <div class="step-description">Call emergency services immediately or ask someone else to call.</div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Position Hands</div>
+                    <div class="step-description">Place heel of hand on center of chest. Other hand on top. Interlock
+                        fingers.</div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Start Compressions</div>
+                    <div class="step-description">Push hard and fast. 100-120 per minute. 5-6 cm deep.</div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Give Breaths</div>
+                    <div class="step-description">After 30 compressions, give 2 rescue breaths (if trained).</div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">6</div>
+                    <div class="step-title">Continue CPR</div>
+                    <div class="step-description">Keep going until help arrives or person starts breathing.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Road Accident First Aid Videos -->
+        <div class="section">
+            <h2 class="section-title">🚗 Road Accident First Aid Videos</h2>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/Oc8P0TWSUNw" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">First Aid at a Traffic Accident</div>
+                        <div class="video-description">Quick demonstration of immediate response at accident scene</div>
+                        <span class="video-badge">Quick Demo</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/bdwmkUE05JA" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">First Aid for Road Accident Victims</div>
+                        <div class="video-description">Basic techniques for helping accident victims</div>
+                        <span class="video-badge">Basic Techniques</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/nw6gXkFyUP4" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">How to Help With a Car Accident (EMT)</div>
+                        <div class="video-description">Detailed walk-through from EMT perspective</div>
+                        <span class="video-badge">EMT Guide</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/vA_74bji3hI" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">Important First Aid Tips</div>
+                        <div class="video-description">Simple guidance for road accident victims</div>
+                        <span class="video-badge">Essential Tips</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CPR Training Videos -->
+        <div class="section">
+            <h2 class="section-title">💓 CPR Training Videos (English)</h2>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/Plse2FOkV4Q" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">How to Perform CPR - Step-by-Step</div>
+                        <div class="video-description">Complete guide to performing CPR correctly</div>
+                        <span class="video-badge">Complete Guide</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/BUhUiPeEX-8" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">CPR on Adults & Infants</div>
+                        <div class="video-description">Learn CPR for different age groups</div>
+                        <span class="video-badge">All Ages</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/6eRwgM2Pa4o" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">Hands-Only CPR (American Red Cross)</div>
+                        <div class="video-description">Simplified CPR technique - no breaths needed</div>
+                        <span class="video-badge">Hands-Only</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/TsJ49Np3HS0" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">CPR by St John Ambulance</div>
+                        <div class="video-description">Professional first aid training</div>
+                        <span class="video-badge">Professional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hindi CPR Videos -->
+        <div class="section">
+            <h2 class="section-title">🇮🇳 CPR Training Videos (Hindi - हिंदी)</h2>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/Vh_V8_tolxY" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">CPR कैसे करें (Hindi Step-by-Step)</div>
+                        <div class="video-description">हिंदी में सीपीआर प्रशिक्षण - पूर्ण मार्गदर्शिका</div>
+                        <span class="video-badge hindi">Hindi Tutorial</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/IvxLqu2MF5A" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">How to do CPR in Hindi</div>
+                        <div class="video-description">सीपीआर करने का तरीका - हिंदी में विस्तृत प्रशिक्षण</div>
+                        <span class="video-badge hindi">Hindi Training</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="index.html" class="back-button">← Back to Main Manual</a>
+        </div>
+    </div>
+
+    <script>
+        // Reading progress bar
+        window.addEventListener('scroll', () => {
+            const el = document.getElementById('reading-progress');
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            el.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        });
+
+        // Add interactive elements
+        document.querySelectorAll('.step-card').forEach(card => {
+            card.addEventListener('click', function () {
+                this.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                this.style.color = 'white';
+                setTimeout(() => {
+                    this.style.background = 'linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%)';
+                    this.style.color = '#333';
+                }, 1000);
+            });
+        });
+
+        // Compression counter animation
+        let compressionCount = 0;
+        setInterval(() => {
+            compressionCount++;
+            if (compressionCount > 120) compressionCount = 0;
+        }, 500);
+    </script>
+</body>
+
+</html>

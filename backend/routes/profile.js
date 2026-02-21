@@ -18,35 +18,35 @@ const validateEmergencyContacts = (contacts) => {
   if (!Array.isArray(contacts)) {
     return { valid: false, message: 'Emergency contacts must be an array' };
   }
-  
+
   if (contacts.length < 1) {
     return { valid: false, message: 'At least one emergency contact is required' };
   }
-  
+
   if (contacts.length > 5) {
     return { valid: false, message: 'Maximum 5 emergency contacts allowed' };
   }
-  
+
   for (let i = 0; i < contacts.length; i++) {
     const contact = contacts[i];
-    
+
     if (!contact.name || !contact.name.trim()) {
       return { valid: false, message: `Emergency contact ${i + 1}: name is required` };
     }
-    
+
     if (!contact.phone) {
       return { valid: false, message: `Emergency contact ${i + 1}: phone is required` };
     }
-    
+
     if (!validatePhone(contact.phone)) {
       return { valid: false, message: `Emergency contact ${i + 1}: phone must be exactly 10 digits` };
     }
-    
+
     if (!contact.relationship || !contact.relationship.trim()) {
       return { valid: false, message: `Emergency contact ${i + 1}: relationship is required` };
     }
   }
-  
+
   return { valid: true };
 };
 
@@ -57,7 +57,7 @@ router.get('/', authenticateJWT, async (req, res) => {
 
     // Find profile by userId
     const profile = await MedicalProfile.findOne({ userId });
-    
+
     if (!profile) {
       return res.status(404).json({
         success: false,
@@ -91,7 +91,7 @@ router.get('/', authenticateJWT, async (req, res) => {
       userId: req.user?.id,
       context: 'GET /api/profile'
     });
-    
+
     res.status(500).json({
       success: false,
       error: {
@@ -105,8 +105,10 @@ router.get('/', authenticateJWT, async (req, res) => {
 // POST /api/profile/create (JWT protected)
 router.post('/create', authenticateJWT, async (req, res) => {
   try {
-    const { bloodType, allergies, medications, conditions, emergencyContacts } = req.body;
+    const { bloodType, allergies, medications, conditions, emergencyContacts, profilePhoto } = req.body;
     const userId = req.user.id;
+    console.log('Profile Create Request Body Keys:', Object.keys(req.body));
+    console.log('Profile Photo Present:', !!req.body.profilePhoto, 'Length:', req.body.profilePhoto ? req.body.profilePhoto.length : 0);
 
     // Validate required fields
     if (!bloodType) {
@@ -171,7 +173,8 @@ router.post('/create', authenticateJWT, async (req, res) => {
       allergies: allergies || [],
       medications: medications || [],
       conditions: conditions || [],
-      emergencyContacts
+      emergencyContacts,
+      profilePhoto: profilePhoto || null
     });
 
     await profile.save();
@@ -200,7 +203,7 @@ router.post('/create', authenticateJWT, async (req, res) => {
       userId: req.user?.id,
       context: 'POST /api/profile/create'
     });
-    
+
     // Handle Mongoose validation errors
     if (error.name === 'ValidationError') {
       return res.status(400).json({
@@ -211,7 +214,7 @@ router.post('/create', authenticateJWT, async (req, res) => {
         }
       });
     }
-    
+
     res.status(500).json({
       success: false,
       error: {
@@ -225,7 +228,7 @@ router.post('/create', authenticateJWT, async (req, res) => {
 // PATCH /api/profile/update (JWT protected)
 router.patch('/update', authenticateJWT, async (req, res) => {
   try {
-    const { bloodType, allergies, medications, conditions, emergencyContacts } = req.body;
+    const { bloodType, allergies, medications, conditions, emergencyContacts, profilePhoto } = req.body;
     const userId = req.user.id;
 
     // Find existing profile by userId
@@ -271,6 +274,7 @@ router.patch('/update', authenticateJWT, async (req, res) => {
     if (medications !== undefined) existingProfile.medications = medications;
     if (conditions !== undefined) existingProfile.conditions = conditions;
     if (emergencyContacts !== undefined) existingProfile.emergencyContacts = emergencyContacts;
+    if (profilePhoto !== undefined) existingProfile.profilePhoto = profilePhoto;
 
     // Save updated profile
     await existingProfile.save();
@@ -286,6 +290,7 @@ router.patch('/update', authenticateJWT, async (req, res) => {
         medications: existingProfile.medications,
         conditions: existingProfile.conditions,
         emergencyContacts: existingProfile.emergencyContacts,
+        profilePhoto: existingProfile.profilePhoto,
         createdAt: existingProfile.createdAt,
         updatedAt: existingProfile.updatedAt
       }
@@ -299,7 +304,7 @@ router.patch('/update', authenticateJWT, async (req, res) => {
       userId: req.user?.id,
       context: 'PATCH /api/profile/update'
     });
-    
+
     // Handle Mongoose validation errors
     if (error.name === 'ValidationError') {
       return res.status(400).json({
@@ -310,7 +315,7 @@ router.patch('/update', authenticateJWT, async (req, res) => {
         }
       });
     }
-    
+
     res.status(500).json({
       success: false,
       error: {

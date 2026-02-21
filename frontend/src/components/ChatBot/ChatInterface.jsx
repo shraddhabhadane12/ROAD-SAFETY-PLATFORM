@@ -3,14 +3,14 @@ import ChatHeader from './ChatHeader';
 import MessageList from './MessageList';
 import ChatInput from './ChatInput';
 
-const ChatInterface = ({ 
-  isOpen, 
-  messages, 
-  isTyping, 
-  onClose, 
-  onSendMessage, 
+const ChatInterface = ({
+  isOpen,
+  messages,
+  isTyping,
+  onClose,
+  onSendMessage,
   onSuggestedTopicClick,
-  faqDatabase 
+  faqDatabase
 }) => {
   const modalRef = useRef(null);
 
@@ -67,9 +67,11 @@ const ChatInterface = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="chatbot-title"
-      className="fixed bottom-20 right-5 w-[380px] max-w-[calc(100vw-2.5rem)] h-[600px] max-h-[80vh] bg-white rounded-t-xl shadow-2xl flex flex-col z-40 md:bottom-24 md:right-5 animate-slide-up"
+      className="fixed bottom-20 right-5 w-[380px] max-w-[calc(100vw-2.5rem)] h-[600px] max-h-[80vh] rounded-2xl shadow-2xl flex flex-col z-40 md:bottom-24 md:right-5 overflow-hidden border border-white/10"
       style={{
-        animation: 'slideUp 0.3s ease-out'
+        animation: 'slideUp 0.3s ease-out',
+        background: 'linear-gradient(145deg, rgba(15,23,42,0.98), rgba(30,41,59,0.98))',
+        backdropFilter: 'blur(20px)'
       }}
     >
       <style>{`
@@ -96,14 +98,14 @@ const ChatInterface = ({
       `}</style>
 
       <ChatHeader onClose={onClose} />
-      
-      <MessageList 
-        messages={messages} 
+
+      <MessageList
+        messages={messages}
         isTyping={isTyping}
         onSuggestedTopicClick={onSuggestedTopicClick}
         faqDatabase={faqDatabase}
       />
-      
+
       <ChatInput onSend={onSendMessage} disabled={isTyping} />
     </div>
   );

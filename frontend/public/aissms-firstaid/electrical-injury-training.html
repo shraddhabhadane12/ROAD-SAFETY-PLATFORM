@@ -1,0 +1,374 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrical Injury - Emergency First Aid Training</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <style>
+        .video-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(234, 179, 8, 0.2);
+            padding: 15px;
+            z-index: 1000;
+            border: 3px solid #eab308;
+        }
+        
+        .video-container iframe {
+            width: 100%;
+            height: 225px;
+            border-radius: 10px;
+        }
+        
+        .video-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .video-tab {
+            padding: 8px 12px;
+            background: #fef9c3;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+            color: #854d0e;
+            font-weight: 600;
+        }
+        
+        .video-tab:hover {
+            background: #fef08a;
+            transform: translateY(-2px);
+        }
+        
+        .video-tab.active {
+            background: #eab308;
+            color: white;
+        }
+        
+        .content-wrapper {
+            margin-right: 440px;
+        }
+        
+        .electric-card {
+            background: linear-gradient(135deg, #fefce8 0%, #ffffff 100%);
+            border-left: 5px solid #eab308;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        .lightning-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: flash 1.5s infinite;
+        }
+        
+        .warning-box {
+            background: #fef2f2;
+            border: 2px solid #10b981;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        .step-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #facc15;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .step-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 20px rgba(234, 179, 8, 0.15);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes flash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+        }
+        
+        @media (max-width: 1200px) {
+            .video-container {
+                position: relative;
+                top: 0;
+                right: 0;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            .content-wrapper {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#10b981,#34d399);z-index:9999;transition:width 0.1s ease;"></div>
+
+    <!-- Floating Emergency Button -->
+    <a href="tel:112" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 4px 20px rgba(239,68,68,0.5);" aria-label="Call 112 Emergency">
+         Call 112
+    </a>
+
+    <div class="video-container">
+        <div class="video-tabs">
+            <button class="video-tab active" onclick="changeVideo('N5KDoYnbQNE')">First Aid</button>
+            <button class="video-tab" onclick="changeVideo('xDQi1I04mXc')">What to Do</button>
+            <button class="video-tab" onclick="changeVideo('5a-sFI45D8U')">Hindi</button>
+            <button class="video-tab" onclick="changeVideo('8qwhxpT5nVU')">Hindi/Urdu</button>
+            <button class="video-tab" onclick="changeVideo('WV5x2PQ71xE')">Animated</button>
+            <button class="video-tab" onclick="changeVideo('byrt0f3kvVE')">Quick</button>
+            <button class="video-tab" onclick="changeVideo('P5djg6IC4MA')">Burns</button>
+            <button class="video-tab" onclick="changeVideo('xTu2WdTJgPA')">Burn Types</button>
+            <button class="video-tab" onclick="changeVideo('QHmArhyQyHQ')">Rescue</button>
+        </div>
+        <iframe id="trainingVideo" src="https://www.youtube.com/embed/N5KDoYnbQNE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <div class="content-wrapper">
+        <header>
+            <h1>⚡ Electrical Injury Emergency Response</h1>
+            <p class="subtitle">Critical First Aid for Electric Shock Victims</p>
+        </header>
+
+        <div class="warning-box">
+            <h2>⚠️ EXTREME DANGER - DO NOT TOUCH VICTIM</h2>
+            <p><strong>Electric shock can cause cardiac arrest, severe burns, and death. NEVER touch a victim still in contact with electricity - you will also be electrocuted!</strong></p>
+        </div>
+
+        <div class="electric-card">
+            <div class="lightning-icon">⚡</div>
+            <h2>ELECTRICAL EMERGENCY PROTOCOL</h2>
+            
+            <div class="step-card">
+                <h3>🛑 Step 1: ENSURE YOUR SAFETY (0-10 seconds)</h3>
+                <ul>
+                    <li><strong>DO NOT TOUCH THE VICTIM</strong></li>
+                    <li>Look for the source of electricity</li>
+                    <li>Check if victim is still in contact with power source</li>
+                    <li>Assess the scene for safety</li>
+                    <li>Keep others away</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🔌 Step 2: CUT THE POWER (10-30 seconds)</h3>
+                <ul>
+                    <li><strong>Turn off main power switch/circuit breaker</strong></li>
+                    <li>Unplug the appliance if safely possible</li>
+                    <li>If power cannot be cut:
+                        <ul>
+                            <li>Use dry wooden stick or broom handle</li>
+                            <li>Push victim away from source</li>
+                            <li>Stand on dry insulating material (rubber mat, wood)</li>
+                            <li>Do NOT use metal objects</li>
+                        </ul>
+                    </li>
+                    <li><strong>High voltage (power lines): Stay 20+ meters away, call authorities</strong></li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>📞 Step 3: Call Emergency (Immediately)</h3>
+                <ul>
+                    <li><strong>India: 108 / 102</strong></li>
+                    <li>State: "Electric shock emergency"</li>
+                    <li>Provide exact location</li>
+                    <li>Mention voltage if known (household/high voltage)</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🚑 Step 4: Check Victim's Condition</h3>
+                <ul>
+                    <li><strong>Check for consciousness:</strong> Tap shoulders, call name</li>
+                    <li><strong>Check breathing:</strong> Look, listen, feel for 10 seconds</li>
+                    <li><strong>Check pulse:</strong> Carotid artery (neck)</li>
+                    <li>Look for burns (entry and exit wounds)</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>💓 Step 5: Start CPR if Needed</h3>
+                <ul>
+                    <li><strong>If no pulse/not breathing: Start CPR immediately</strong></li>
+                    <li>30 chest compressions (100-120 per minute)</li>
+                    <li>2 rescue breaths</li>
+                    <li>Continue until help arrives or victim recovers</li>
+                    <li>Use AED if available</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🩹 Step 6: Treat Burns</h3>
+                <ul>
+                    <li>Look for entry and exit burn wounds</li>
+                    <li>Cover burns with sterile, dry dressing</li>
+                    <li>Do NOT apply water to electrical burns</li>
+                    <li>Do NOT apply ointments or creams</li>
+                    <li>Treat for shock (keep warm, elevate legs)</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>❌ NEVER DO THESE:</h3>
+                <ul>
+                    <li>❌ Do NOT touch victim while connected to power</li>
+                    <li>❌ Do NOT use wet materials</li>
+                    <li>❌ Do NOT use metal objects to separate victim</li>
+                    <li>❌ Do NOT approach high-voltage power lines</li>
+                    <li>❌ Do NOT move victim unless absolutely necessary</li>
+                    <li>❌ Do NOT assume victim is fine if conscious</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="electric-card">
+            <h2>⚡ TYPES OF ELECTRICAL INJURIES</h2>
+            
+            <div class="step-card">
+                <h3>🏠 Low Voltage (Household - 110-240V)</h3>
+                <ul>
+                    <li>Common in homes</li>
+                    <li>Can still cause cardiac arrest</li>
+                    <li>Burns at contact points</li>
+                    <li>Muscle contractions may prevent release</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>⚡ High Voltage (Power Lines - >1000V)</h3>
+                <ul>
+                    <li>Extremely dangerous</li>
+                    <li>Can arc through air</li>
+                    <li>Severe internal injuries</li>
+                    <li>Only trained professionals should approach</li>
+                    <li><strong>Stay 20+ meters away</strong></li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🌩️ Lightning Strike</h3>
+                <ul>
+                    <li>Extremely high voltage</li>
+                    <li>Cardiac arrest common</li>
+                    <li>Neurological damage possible</li>
+                    <li>Victim is safe to touch (no residual charge)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="electric-card">
+            <h2>🇮🇳 India-Specific Safety</h2>
+            
+            <div class="step-card">
+                <h3>⚡ Common Hazards in India:</h3>
+                <ul>
+                    <li>Exposed wiring in old buildings</li>
+                    <li>Illegal electrical connections</li>
+                    <li>Wet conditions during monsoon</li>
+                    <li>Overhead power lines near buildings</li>
+                    <li>Faulty appliances</li>
+                    <li>Kite flying near power lines</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>📞 Emergency Contacts:</h3>
+                <ul>
+                    <li><strong>Ambulance: 108 / 102</strong></li>
+                    <li><strong>Fire Brigade: 101</strong></li>
+                    <li><strong>Electricity Board Emergency:</strong>
+                        <ul>
+                            <li>Report downed power lines</li>
+                            <li>Contact local electricity department</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🛡️ Prevention Tips:</h3>
+                <ul>
+                    <li>Install ELCB/RCCB (Earth Leakage Circuit Breaker)</li>
+                    <li>Regular electrical safety inspections</li>
+                    <li>Avoid touching switches with wet hands</li>
+                    <li>Use ISI-marked electrical products</li>
+                    <li>Proper earthing of appliances</li>
+                    <li>Keep children away from electrical outlets</li>
+                    <li>Don't overload power sockets</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <h2>🚑 CALL 108/102 IMMEDIATELY FOR:</h2>
+            <ul>
+                <li>✓ ALL electrical shock victims (even if conscious)</li>
+                <li>✓ Loss of consciousness</li>
+                <li>✓ Cardiac arrest</li>
+                <li>✓ Difficulty breathing</li>
+                <li>✓ Burns visible</li>
+                <li>✓ Muscle pain or contractions</li>
+                <li>✓ Confusion or seizures</li>
+            </ul>
+            <p><strong>Note: Internal injuries may not be immediately visible. All electric shock victims need medical evaluation!</strong></p>
+        </div>
+    </div>
+
+    <script>
+        function changeVideo(videoId) {
+            // Add autoplay parameter to make video play when tab is clicked
+            document.getElementById('trainingVideo').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            
+            document.querySelectorAll('.video-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+    </script>
+
+    <script>
+        // Reading progress bar
+        window.addEventListener('scroll', function() {
+            var el = document.getElementById('reading-progress');
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            el.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        });
+    </script>
+</body>
+</html>

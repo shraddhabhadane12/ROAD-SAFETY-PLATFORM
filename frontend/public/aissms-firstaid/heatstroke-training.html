@@ -1,0 +1,441 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heatstroke & Heat Emergency - First Aid Training</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <style>
+        .video-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(239, 68, 68, 0.2);
+            padding: 15px;
+            z-index: 1000;
+            border: 3px solid #f97316;
+        }
+        
+        .video-container iframe {
+            width: 100%;
+            height: 225px;
+            border-radius: 10px;
+        }
+        
+        .video-player {
+            position: relative;
+            width: 100%;
+            height: 225px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #000;
+        }
+        
+        .video-player img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 68px;
+            height: 48px;
+            background: rgba(255, 0, 0, 0.9);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .play-button:hover {
+            background: rgba(255, 0, 0, 1);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .video-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .video-tab {
+            padding: 8px 12px;
+            background: #ffedd5;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+            color: #9a3412;
+            font-weight: 600;
+        }
+        
+        .video-tab:hover {
+            background: #fed7aa;
+            transform: translateY(-2px);
+        }
+        
+        .video-tab.active {
+            background: #f97316;
+            color: white;
+        }
+        
+        .content-wrapper {
+            margin-right: 440px;
+        }
+        
+        .heat-card {
+            background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
+            border-left: 5px solid #f97316;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        .sun-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: rotate 4s linear infinite;
+        }
+        
+        .warning-box {
+            background: #fef2f2;
+            border: 2px solid #10b981;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        .step-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #f97316;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .step-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 20px rgba(249, 115, 22, 0.15);
+        }
+        
+        .temp-gauge {
+            background: linear-gradient(to right, #fef3c7, #fbbf24, #f97316, #10b981);
+            height: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
+        }
+        
+        @media (max-width: 1200px) {
+            .video-container {
+                position: relative;
+                top: 0;
+                right: 0;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            .content-wrapper {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#10b981,#34d399);z-index:9999;transition:width 0.1s ease;"></div>
+
+    <!-- Floating Emergency Button -->
+    <a href="tel:112" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 4px 20px rgba(239,68,68,0.5);" aria-label="Call 112 Emergency">
+         Call 112
+    </a>
+
+    <div class="video-container">
+        <div class="video-tabs">
+            <button class="video-tab active" onclick="changeVideo('jvGC_dQJUtE', this)">St John Guide</button>
+            <button class="video-tab" onclick="changeVideo('oynSAL8v8aY', this)">NHS Guidance</button>
+            <button class="video-tab" onclick="changeVideo('hpWmYvWy_jA', this)">Emergency Course</button>
+            <button class="video-tab" onclick="changeVideo('W-Us9IP33Gs', this)">Heat Exhaustion</button>
+            <button class="video-tab" onclick="changeVideo('gSnyIpeuR50', this)">Heat Illness</button>
+            <button class="video-tab" onclick="changeVideo('2JspeqwknT4', this)">Hindi/Urdu</button>
+        </div>
+        <div id="videoPlayer" class="video-player">
+            <img id="videoThumbnail" src="https://img.youtube.com/vi/jvGC_dQJUtE/maxresdefault.jpg" alt="Video Thumbnail" onclick="playVideo()">
+            <div class="play-button" onclick="playVideo()">▶</div>
+        </div>
+        <iframe id="trainingVideo" style="display:none;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <div class="content-wrapper">
+        <header>
+            <h1>☀️ Heatstroke & Heat Emergency Response</h1>
+            <p class="subtitle">Life-Saving First Aid for Heat-Related Illnesses</p>
+        </header>
+
+        <div class="warning-box">
+            <h2>🚨 LIFE-THREATENING EMERGENCY</h2>
+            <p><strong>Heatstroke is a medical emergency! Body temperature above 40°C (104°F) can cause brain damage, organ failure, and death within minutes. IMMEDIATE cooling is critical!</strong></p>
+        </div>
+
+        <div class="temp-gauge"></div>
+
+        <div class="heat-card">
+            <div class="sun-icon">☀️</div>
+            <h2>RECOGNIZING HEAT EMERGENCIES</h2>
+            
+            <div class="step-card">
+                <h3>🌡️ HEATSTROKE (CRITICAL - Call 108/102 Immediately)</h3>
+                <ul>
+                    <li><strong>Body temperature > 40°C (104°F)</strong></li>
+                    <li>Hot, DRY skin (no sweating) OR profuse sweating</li>
+                    <li>Confusion, disorientation, or unconsciousness</li>
+                    <li>Rapid, strong pulse</li>
+                    <li>Severe headache</li>
+                    <li>Seizures possible</li>
+                    <li>Nausea and vomiting</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>😰 HEAT EXHAUSTION (Serious - Needs Immediate Care)</h3>
+                <ul>
+                    <li>Heavy sweating</li>
+                    <li>Weakness and fatigue</li>
+                    <li>Dizziness or fainting</li>
+                    <li>Nausea</li>
+                    <li>Muscle cramps</li>
+                    <li>Cool, pale, clammy skin</li>
+                    <li>Rapid, weak pulse</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="heat-card">
+            <h2>🚑 HEATSTROKE EMERGENCY PROTOCOL</h2>
+            
+            <div class="step-card">
+                <h3>📞 Step 1: Call Emergency (0-30 seconds)</h3>
+                <ul>
+                    <li><strong>India: 108 / 102</strong></li>
+                    <li>State: "Heatstroke emergency"</li>
+                    <li>Provide exact location</li>
+                    <li>Start cooling IMMEDIATELY while waiting</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>❄️ Step 2: RAPID COOLING (Start Immediately)</h3>
+                <ul>
+                    <li><strong>Move victim to shade or air-conditioned area</strong></li>
+                    <li>Remove excess clothing</li>
+                    <li>Apply cool water to skin</li>
+                    <li>Fan the victim continuously</li>
+                    <li>Place ice packs or cold packs on:
+                        <ul>
+                            <li>Neck</li>
+                            <li>Armpits</li>
+                            <li>Groin</li>
+                        </ul>
+                    </li>
+                    <li>If available, immerse in cool (not ice cold) water</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>💧 Step 3: Hydration (If Conscious)</h3>
+                <ul>
+                    <li>Give cool water or sports drink</li>
+                    <li>Small sips frequently</li>
+                    <li>Add pinch of salt to water (ORS if available)</li>
+                    <li><strong>DO NOT give fluids if unconscious</strong></li>
+                    <li>Avoid alcohol or caffeine</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>👁️ Step 4: Monitor Vital Signs</h3>
+                <ul>
+                    <li>Check consciousness level</li>
+                    <li>Monitor breathing</li>
+                    <li>Check pulse</li>
+                    <li>Continue cooling until body temperature drops below 39°C (102°F)</li>
+                    <li>Be prepared for seizures</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>❌ NEVER DO THESE:</h3>
+                <ul>
+                    <li>❌ Do NOT give aspirin or acetaminophen</li>
+                    <li>❌ Do NOT apply ice directly to skin</li>
+                    <li>❌ Do NOT give alcohol</li>
+                    <li>❌ Do NOT leave victim alone</li>
+                    <li>❌ Do NOT overcool (stop at 39°C/102°F)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="heat-card">
+            <h2>😰 HEAT EXHAUSTION TREATMENT</h2>
+            
+            <div class="step-card">
+                <h3>🏥 Immediate Actions:</h3>
+                <ul>
+                    <li>Move to cool, shaded area</li>
+                    <li>Lie down and elevate legs slightly</li>
+                    <li>Loosen or remove excess clothing</li>
+                    <li>Apply cool, wet cloths to skin</li>
+                    <li>Fan the person</li>
+                    <li>Give cool water or sports drink</li>
+                    <li>Monitor for 30 minutes</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>⚠️ Seek Medical Help If:</h3>
+                <ul>
+                    <li>Symptoms worsen</li>
+                    <li>Symptoms last longer than 1 hour</li>
+                    <li>Vomiting occurs</li>
+                    <li>Person becomes confused</li>
+                    <li>Temperature rises above 39°C (102°F)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="heat-card">
+            <h2>🇮🇳 India-Specific Heat Safety</h2>
+            
+            <div class="step-card">
+                <h3>🌡️ High-Risk Periods:</h3>
+                <ul>
+                    <li>April to June (peak summer)</li>
+                    <li>10 AM to 4 PM (avoid outdoor activities)</li>
+                    <li>Heat wave warnings from IMD</li>
+                    <li>Temperatures above 45°C in many regions</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>👥 High-Risk Groups:</h3>
+                <ul>
+                    <li>Outdoor workers (construction, agriculture)</li>
+                    <li>Elderly people</li>
+                    <li>Children under 4 years</li>
+                    <li>People with chronic illnesses</li>
+                    <li>Athletes and laborers</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🛡️ Prevention Tips:</h3>
+                <ul>
+                    <li>Drink water every 15-20 minutes</li>
+                    <li>Wear light-colored, loose cotton clothes</li>
+                    <li>Use umbrella or hat outdoors</li>
+                    <li>Take frequent breaks in shade</li>
+                    <li>Avoid tea, coffee, and alcohol in heat</li>
+                    <li>Eat light meals (fruits, curd, buttermilk)</li>
+                    <li>Use ORS (Oral Rehydration Solution)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <h2>🚑 CALL 108/102 IMMEDIATELY IF:</h2>
+            <ul>
+                <li>✓ Body temperature above 40°C (104°F)</li>
+                <li>✓ Confusion or loss of consciousness</li>
+                <li>✓ Seizures</li>
+                <li>✓ No sweating despite heat</li>
+                <li>✓ Rapid breathing or pulse</li>
+                <li>✓ Heat exhaustion not improving after 30 minutes</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let currentVideoId = 'jvGC_dQJUtE';
+        let isPlaying = false;
+        
+        function changeVideo(videoId, button) {
+            currentVideoId = videoId;
+            isPlaying = false;
+            
+            // Update thumbnail
+            document.getElementById('videoThumbnail').src = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+            
+            // Hide iframe, show thumbnail
+            document.getElementById('trainingVideo').style.display = 'none';
+            document.querySelector('.video-player').style.display = 'block';
+            
+            // Update active tab
+            document.querySelectorAll('.video-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            button.classList.add('active');
+        }
+        
+        function playVideo() {
+            if (!isPlaying) {
+                isPlaying = true;
+                const iframe = document.getElementById('trainingVideo');
+                iframe.src = `https://www.youtube.com/embed/${currentVideoId}?autoplay=1`;
+                iframe.style.display = 'block';
+                document.querySelector('.video-player').style.display = 'none';
+            }
+        }
+    </script>
+
+    <script>
+        // Reading progress bar
+        window.addEventListener('scroll', function() {
+            var el = document.getElementById('reading-progress');
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            el.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,621 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fire & Burns Emergency Training | Interactive Guide</title>
+    <link rel="stylesheet" href="avegen-inspired-ui.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            /* Slate 900 */
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 40px;
+            margin-bottom: 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+            backdrop-filter: blur(12px);
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 3rem;
+            margin-bottom: 16px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            font-size: 1.25rem;
+            font-weight: 400;
+        }
+
+        .emergency-banner {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            padding: 20px 40px;
+            margin-bottom: 60px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            text-align: center;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: transparent;
+            padding: 60px 40px;
+            margin-bottom: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .section-title {
+            color: #ffffff;
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .avatar-container {
+            display: flex;
+            gap: 25px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .avatar-card {
+            flex: 1;
+            min-width: 280px;
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            color: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .avatar-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            border-color: #10b981;
+        }
+
+        .avatar-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .avatar-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .avatar-text {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .burn-animation {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 60px 40px;
+            border-radius: 16px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .demo-title {
+            font-size: 2rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+
+        .burn-demo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hand-figure {
+            position: relative;
+            width: 200px;
+            height: 250px;
+        }
+
+        .hand {
+            width: 120px;
+            height: 180px;
+            background: #ffd4a3;
+            border-radius: 60px 60px 40px 40px;
+            position: relative;
+            animation: burn-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes burn-pulse {
+
+            0%,
+            100% {
+                background: #ffd4a3;
+            }
+
+            50% {
+                background: #ffb380;
+            }
+        }
+
+        .flame {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            animation: flicker 0.5s ease-in-out infinite;
+        }
+
+        @keyframes flicker {
+
+            0%,
+            100% {
+                transform: translateX(-50%) scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: translateX(-50%) scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        .water-drop {
+            position: absolute;
+            font-size: 3rem;
+            animation: drop 2s ease-in-out infinite;
+        }
+
+        @keyframes drop {
+            0% {
+                top: -50px;
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 100px;
+                opacity: 0;
+            }
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .step-card {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .step-number {
+            background: #10b981;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0 auto 20px;
+        }
+
+        .step-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+
+        .step-description {
+            font-size: 0.95rem;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .stats-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #10b981;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .back-button:hover {
+            background: #059669;
+            /* Emerald 600 */
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .burn-demo {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#10b981,#34d399);z-index:9999;transition:width 0.1s ease;"></div>
+
+    <!-- Floating Emergency Button -->
+    <a href="tel:112" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 4px 20px rgba(239,68,68,0.5);" aria-label="Call 112 Emergency">
+         Call 112
+    </a>
+
+    <div class="container">
+        <header>
+            <h1>🔥 Fire & Burns Emergency Training</h1>
+            <p class="subtitle">Interactive Visual Guide with Expert Video Tutorials</p>
+        </header>
+
+        <div class="emergency-banner">
+            <strong>⚠️ EMERGENCY? Call 112 (Fire: 101) immediately!</strong> Cool burns with water for 20 minutes. This
+            is a training guide.
+        </div>
+
+        <div class="main-content">
+            <!-- Avatar Guides -->
+            <div class="section">
+                <h2 class="section-title">👥 Meet Your Burn Care Experts</h2>
+
+                <div class="avatar-container">
+                    <div class="avatar-card">
+                        <div class="avatar-icon">🚒</div>
+                        <div class="avatar-title">Fire Chief Kumar</div>
+                        <div class="avatar-text">
+                            "Namaste! I'm Fire Chief Kumar. Burns are classified by depth: First-degree (red skin),
+                            Second-degree (blisters), Third-degree (white/charred). The FIRST thing to do is COOL the
+                            burn with running water for 20 minutes. This stops the burning process and reduces damage!"
+                        </div>
+                    </div>
+
+                    <div class="avatar-card">
+                        <div class="avatar-icon">💧</div>
+                        <div class="avatar-title">Dr. Cooling</div>
+                        <div class="avatar-text">
+                            "Hello! I'm Dr. Cooling. Remember: COOL water, not ICE! Ice can cause more damage. Run cool
+                            (not cold) water over the burn for 20 minutes. Remove jewelry and tight clothing BEFORE
+                            swelling starts. Cover with a clean, dry cloth. Never use oil, butter, or toothpaste!"
+                        </div>
+                    </div>
+
+                    <div class="avatar-card">
+                        <div class="avatar-icon">🏥</div>
+                        <div class="avatar-title">Nurse Priya</div>
+                        <div class="avatar-text">
+                            "Hi! I'm Nurse Priya. For chemical burns, brush off dry chemicals first, then rinse with
+                            water for 20+ minutes. For electrical burns, turn off power source first! Large burns,
+                            face/hand/joint burns, or third-degree burns need immediate hospital care. Call 112!"
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animated Demonstration -->
+            <div class="burn-animation">
+                <h2 class="demo-title">🎬 Live Burn Treatment Animation</h2>
+
+                <div class="burn-demo">
+                    <div class="hand-figure">
+                        <div class="flame">🔥</div>
+                        <div class="hand"></div>
+                    </div>
+
+                    <div style="font-size: 4rem; color: #c44569;">→</div>
+
+                    <div class="hand-figure">
+                        <div class="water-drop" style="left: 20px;">💧</div>
+                        <div class="water-drop" style="left: 60px; animation-delay: 0.3s;">💧</div>
+                        <div class="water-drop" style="left: 100px; animation-delay: 0.6s;">💧</div>
+                        <div class="hand" style="background: #ffd4a3;"></div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="stat-number">20</div>
+                        <div class="stat-label">Minutes<br>Cool Water</div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="stat-number">❌</div>
+                        <div class="stat-label">No Ice<br>No Oil</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Treatment Steps -->
+            <div class="section">
+                <h2 class="section-title">📋 Burn Treatment Steps</h2>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Stop the Burning</div>
+                        <div class="step-description">Remove from heat source. Put out flames. Turn off electricity.
+                            Remove hot clothing (if not stuck).</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Cool with Water</div>
+                        <div class="step-description">Run cool water over burn for 20 minutes. Don't use ice. This is
+                            the MOST important step!</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Remove Jewelry</div>
+                        <div class="step-description">Take off rings, watches, tight clothing BEFORE swelling starts. Be
+                            gentle.</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Cover the Burn</div>
+                        <div class="step-description">Use clean, dry, non-stick cloth. Don't break blisters. Don't apply
+                            creams or ointments.</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">5</div>
+                        <div class="step-title">Manage Pain</div>
+                        <div class="step-description">Keep cooling if needed. Elevate burned area if possible. Give pain
+                            relief if available.</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">6</div>
+                        <div class="step-title">Seek Medical Help</div>
+                        <div class="step-description">Call 112 for large burns, face/hand burns, third-degree burns, or
+                            if unsure. Always better to check!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Section -->
+            <div class="section">
+                <h2 class="section-title">📹 Watch Training Videos</h2>
+
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/B10sth4zjuI" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Mayo Clinic - Burn First Aid</div>
+                            <div class="video-description">Professional medical guidance on burn treatment</div>
+                            <span class="video-badge">Medical Guide</span>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/zaDkQ6SFJpQ" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">First Aid For Burns</div>
+                            <div class="video-description">Step-by-step burn treatment guide</div>
+                            <span class="video-badge">Step-by-Step</span>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/dQozahCH8IE" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">British Red Cross</div>
+                            <div class="video-description">Official Red Cross burn treatment protocol</div>
+                            <span class="video-badge">Red Cross</span>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/XGnLkUty69g" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Raffles Hospital</div>
+                            <div class="video-description">Hospital-grade burn care instructions</div>
+                            <span class="video-badge">Hospital Guide</span>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/22pF1Y_xihk" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">जलने पर प्राथमिक उपचार</div>
+                            <div class="video-description">हिंदी में जलने का इलाज</div>
+                            <span class="video-badge hindi">Hindi</span>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/H9xfwKePwvc" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Fire Victims First Aid (Hindi)</div>
+                            <div class="video-description">आग पीड़ितों के लिए प्राथमिक उपचार</div>
+                            <span class="video-badge hindi">Hindi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What NOT to Do -->
+            <div class="section">
+                <h2 class="section-title">❌ What NOT to Do</h2>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">❌</div>
+                        <div class="step-title">No Ice</div>
+                        <div class="step-description">Ice can cause frostbite and more tissue damage. Use cool water
+                            only.</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">❌</div>
+                        <div class="step-title">No Oil/Butter</div>
+                        <div class="step-description">Oil, butter, ghee trap heat and increase infection risk. Never
+                            apply!</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">❌</div>
+                        <div class="step-title">No Toothpaste</div>
+                        <div class="step-description">Toothpaste is not sterile and can cause infection. Old myth -
+                            don't do it!</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">❌</div>
+                        <div class="step-title">Don't Break Blisters</div>
+                        <div class="step-description">Blisters protect the wound. Breaking them increases infection
+                            risk.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin: 50px 0;">
+                <a href="index.html" class="back-button">← Back to Main Manual</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator">⬇️</div>
+
+    <script>
+        // Interactive step cards
+        document.querySelectorAll('.step-card').forEach(card => {
+            card.addEventListener('click', function () {
+                this.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 300);
+            });
+        });
+
+        // Hide scroll indicator after scrolling
+        window.addEventListener('scroll', () => {
+            const indicator = document.querySelector('.scroll-indicator');
+            if (window.scrollY > 100) {
+                indicator.style.opacity = '0';
+            } else {
+                indicator.style.opacity = '1';
+            }
+        });
+    </script>
+
+    <script>
+        // Reading progress bar
+        window.addEventListener('scroll', function() {
+            var el = document.getElementById('reading-progress');
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            el.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        });
+    </script>
+</body>
+
+</html>

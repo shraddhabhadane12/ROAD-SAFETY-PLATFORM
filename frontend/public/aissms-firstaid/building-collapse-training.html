@@ -1,0 +1,360 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Collapse - Emergency Response Training</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <style>
+        .video-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(120, 53, 15, 0.2);
+            padding: 15px;
+            z-index: 1000;
+            border: 3px solid #92400e;
+        }
+        
+        .video-container iframe {
+            width: 100%;
+            height: 225px;
+            border-radius: 10px;
+        }
+        
+        .video-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .video-tab {
+            padding: 8px 12px;
+            background: #fef3c7;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+            color: #78350f;
+            font-weight: 600;
+        }
+        
+        .video-tab:hover {
+            background: #fde68a;
+            transform: translateY(-2px);
+        }
+        
+        .video-tab.active {
+            background: #92400e;
+            color: white;
+        }
+        
+        .content-wrapper {
+            margin-right: 440px;
+        }
+        
+        .collapse-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+            border-left: 5px solid #92400e;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        .building-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: shake 0.5s;
+        }
+        
+        .warning-box {
+            background: #fef2f2;
+            border: 2px solid #10b981;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        .step-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #d97706;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .step-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 20px rgba(146, 64, 14, 0.15);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+        }
+        
+        @media (max-width: 1200px) {
+            .video-container {
+                position: relative;
+                top: 0;
+                right: 0;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            .content-wrapper {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#10b981,#34d399);z-index:9999;transition:width 0.1s ease;"></div>
+
+    <!-- Floating Emergency Button -->
+    <a href="tel:112" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 4px 20px rgba(239,68,68,0.5);" aria-label="Call 112 Emergency">
+         Call 112
+    </a>
+
+    <div class="video-container">
+        <div class="video-tabs">
+            <button class="video-tab active" onclick="changeVideo('LG2qB6LP3ns')">FEMA</button>
+            <button class="video-tab" onclick="changeVideo('UMZsWOYPk5c')">Fire Dept</button>
+            <button class="video-tab" onclick="changeVideo('70kGjXFcC30')">Search</button>
+            <button class="video-tab" onclick="changeVideo('q6PenDKSmMM')">Overview</button>
+            <button class="video-tab" onclick="changeVideo('Gv3ln6YPnmE')">Removal</button>
+            <button class="video-tab" onclick="changeVideo('j96oI1pLR7I')">Locating</button>
+            <button class="video-tab" onclick="changeVideo('BDjI__8NvhY')">Cutting</button>
+            <button class="video-tab" onclick="changeVideo('FxEM0auDXU4')">Survival</button>
+            <button class="video-tab" onclick="changeVideo('xEhBAS4W9Zg')">Real Rescue</button>
+        </div>
+        <iframe id="trainingVideo" src="https://www.youtube.com/embed/LG2qB6LP3ns" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <div class="content-wrapper">
+        <header>
+            <h1>🏢 Building Collapse Emergency Response</h1>
+            <p class="subtitle">Critical Safety & Rescue Procedures</p>
+        </header>
+
+        <div class="warning-box">
+            <h2>⚠️ EXTREME DANGER</h2>
+            <p><strong>Building collapse is a mass casualty event. Secondary collapses, gas leaks, and electrical hazards pose ongoing threats. Professional rescue teams should handle victim extraction!</strong></p>
+        </div>
+
+        <div class="collapse-card">
+            <div class="building-icon">🏢💥</div>
+            <h2>IMMEDIATE RESPONSE PROTOCOL</h2>
+            
+            <div class="step-card">
+                <h3>🚨 Step 1: Ensure Your Safety (0-30 seconds)</h3>
+                <ul>
+                    <li><strong>DO NOT enter collapsed structure</strong></li>
+                    <li>Move to safe distance (at least 100 meters)</li>
+                    <li>Watch for secondary collapse</li>
+                    <li>Check for gas leaks (smell)</li>
+                    <li>Look for downed power lines</li>
+                    <li>Listen for creaking or shifting sounds</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>📞 Step 2: Call Emergency Services (Immediately)</h3>
+                <ul>
+                    <li><strong>India: 108 / 102 (Ambulance)</strong></li>
+                    <li><strong>Fire Brigade: 101</strong></li>
+                    <li><strong>Police: 100</strong></li>
+                    <li><strong>NDRF: 011-24363260 (National Disaster Response Force)</strong></li>
+                    <li>Provide exact location and landmark</li>
+                    <li>Estimate number of people trapped</li>
+                    <li>Describe type of building (residential, commercial)</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>👂 Step 3: Locate Survivors (From Safe Distance)</h3>
+                <ul>
+                    <li>Call out and listen for responses</li>
+                    <li>Look for movement in rubble</li>
+                    <li>Listen for tapping or knocking sounds</li>
+                    <li>Note locations of survivors for rescue teams</li>
+                    <li>Do NOT move heavy debris without training</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🛑 Step 4: Secure the Area</h3>
+                <ul>
+                    <li>Keep bystanders away</li>
+                    <li>Establish perimeter</li>
+                    <li>Turn off utilities if safely accessible:
+                        <ul>
+                            <li>Gas main</li>
+                            <li>Electricity</li>
+                            <li>Water</li>
+                        </ul>
+                    </li>
+                    <li>Prevent smoking or open flames (gas leak risk)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="collapse-card">
+            <h2>🆘 IF YOU ARE TRAPPED IN RUBBLE</h2>
+            
+            <div class="step-card">
+                <h3>Survival Actions:</h3>
+                <ul>
+                    <li><strong>DO NOT light matches or lighters</strong> (gas leak risk)</li>
+                    <li>Cover mouth with cloth to filter dust</li>
+                    <li>Tap on pipes or walls to signal location</li>
+                    <li>Shout only as last resort (conserve air and energy)</li>
+                    <li>Do NOT move unnecessarily</li>
+                    <li>Protect airways from dust</li>
+                    <li>If possible, create air pocket around face</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>Signaling Rescuers:</h3>
+                <ul>
+                    <li>Use whistle if available</li>
+                    <li>Tap rhythmically on metal or pipes (3 taps, pause, repeat)</li>
+                    <li>Use phone flashlight if you have battery</li>
+                    <li>Send text messages (uses less battery than calls)</li>
+                    <li>Conserve phone battery</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="collapse-card">
+            <h2>🚑 FIRST AID FOR RESCUED VICTIMS</h2>
+            
+            <div class="step-card">
+                <h3>Immediate Assessment:</h3>
+                <ul>
+                    <li>Check ABC: Airway, Breathing, Circulation</li>
+                    <li>Control severe bleeding</li>
+                    <li>Stabilize suspected spinal injuries</li>
+                    <li>Treat for shock</li>
+                    <li>Do NOT move victim unless immediate danger</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>Common Injuries:</h3>
+                <ul>
+                    <li><strong>Crush injuries:</strong> Do NOT release pressure suddenly</li>
+                    <li><strong>Fractures:</strong> Immobilize before moving</li>
+                    <li><strong>Head injuries:</strong> Keep still, monitor consciousness</li>
+                    <li><strong>Dust inhalation:</strong> Move to fresh air</li>
+                    <li><strong>Shock:</strong> Keep warm, elevate legs</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="collapse-card">
+            <h2>🇮🇳 India-Specific Information</h2>
+            
+            <div class="step-card">
+                <h3>Emergency Response Teams:</h3>
+                <ul>
+                    <li><strong>NDRF (National Disaster Response Force)</strong>
+                        <ul>
+                            <li>Specialized in urban search and rescue</li>
+                            <li>Helpline: 011-24363260</li>
+                        </ul>
+                    </li>
+                    <li><strong>SDRF (State Disaster Response Force)</strong></li>
+                    <li><strong>Fire & Rescue Services: 101</strong></li>
+                    <li><strong>Local Municipal Corporation</strong></li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>Common Causes in India:</h3>
+                <ul>
+                    <li>Unauthorized construction</li>
+                    <li>Poor quality materials</li>
+                    <li>Monsoon-related structural weakening</li>
+                    <li>Earthquakes</li>
+                    <li>Old, unmaintained buildings</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>Prevention & Awareness:</h3>
+                <ul>
+                    <li>Report illegal construction to authorities</li>
+                    <li>Regular building safety audits</li>
+                    <li>Follow building codes</li>
+                    <li>Evacuate if cracks appear</li>
+                    <li>Know emergency exits</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <h2>❌ NEVER DO THESE:</h2>
+            <ul>
+                <li>❌ Do NOT enter unstable structure</li>
+                <li>❌ Do NOT use elevators</li>
+                <li>❌ Do NOT move heavy debris without training</li>
+                <li>❌ Do NOT smoke or create sparks</li>
+                <li>❌ Do NOT crowd the rescue area</li>
+                <li>❌ Do NOT spread rumors or panic</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function changeVideo(videoId) {
+            // Add autoplay parameter to make video play when tab is clicked
+            document.getElementById('trainingVideo').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            
+            document.querySelectorAll('.video-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+    </script>
+
+    <script>
+        // Reading progress bar
+        window.addEventListener('scroll', function() {
+            var el = document.getElementById('reading-progress');
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            el.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        });
+    </script>
+</body>
+</html>

@@ -15,25 +15,48 @@ const incidentReportSchema = new mongoose.Schema({
   photo: {
     imageData: {
       type: String, // Base64 encoded image
-      required: true
+      required: false
     },
     captureTimestamp: {
       type: Date,
-      required: true
+      required: false
     },
     format: {
       type: String,
-      required: true,
+      required: false,
       enum: ['image/jpeg', 'image/png']
     },
     size: {
       type: Number, // bytes
-      required: true
+      required: false
     },
     source: {
       type: String,
-      required: true,
+      required: false,
       enum: ['camera', 'gallery']
+    }
+  },
+  voiceNote: {
+    audioData: {
+      type: String, // Base64 encoded audio
+      required: false
+    },
+    recordTimestamp: {
+      type: Date,
+      required: false
+    },
+    duration: {
+      type: Number, // seconds
+      required: false
+    },
+    format: {
+      type: String,
+      required: false,
+      enum: ['audio/webm', 'audio/mp4', 'audio/mpeg']
+    },
+    size: {
+      type: Number, // bytes
+      required: false
     }
   },
   location: {
@@ -47,10 +70,10 @@ const incidentReportSchema = new mongoose.Schema({
       type: [Number], // [longitude, latitude]
       required: true,
       validate: {
-        validator: function(coords) {
+        validator: function (coords) {
           return coords.length === 2 &&
-                 coords[0] >= -180 && coords[0] <= 180 && // longitude
-                 coords[1] >= -90 && coords[1] <= 90;     // latitude
+            coords[0] >= -180 && coords[0] <= 180 && // longitude
+            coords[1] >= -90 && coords[1] <= 90;     // latitude
         },
         message: 'Invalid coordinates: longitude must be between -180 and 180, latitude between -90 and 90'
       }
@@ -74,6 +97,10 @@ const incidentReportSchema = new mongoose.Schema({
   alertNumber: {
     type: String,
     index: true
+  },
+  injuredCount: {
+    type: Number,
+    default: 0
   },
   notifications: {
     authorities: {
@@ -106,6 +133,44 @@ const incidentReportSchema = new mongoose.Schema({
         type: String
       }
     }]
+  },
+  severity: {
+    level: {
+      type: String,
+      enum: ['low', 'medium', 'high', 'critical', 'unknown'],
+      default: 'unknown'
+    },
+    confidence: {
+      type: Number,
+      min: 0,
+      max: 1,
+      default: 0
+    },
+    detectedClass: {
+      type: String
+    },
+    boundingBox: {
+      x: Number,
+      y: Number,
+      width: Number,
+      height: Number
+    },
+    analyzedAt: {
+      type: Date
+    },
+    source: {
+      type: String,
+      default: 'roboflow'
+    },
+    modelVersion: {
+      type: String
+    },
+    error: {
+      type: String
+    }
+  },
+  pdfPath: {
+    type: String
   }
 }, {
   timestamps: true

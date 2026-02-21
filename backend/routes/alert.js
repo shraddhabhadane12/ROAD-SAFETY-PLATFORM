@@ -59,7 +59,7 @@ router.post('/trigger', async (req, res) => {
 
     // Find QRCode and populate user
     const qrCode = await QRCode.findOne({ token: qrToken }).populate('userId');
-    
+
     if (!qrCode) {
       return res.status(404).json({
         success: false,
@@ -72,7 +72,7 @@ router.post('/trigger', async (req, res) => {
 
     // Find medical profile for the user
     const medicalProfile = await MedicalProfile.findOne({ userId: qrCode.userId._id });
-    
+
     if (!medicalProfile) {
       return res.status(404).json({
         success: false,
@@ -100,7 +100,7 @@ router.post('/trigger', async (req, res) => {
     // Format SMS message
     const victimName = qrCode.userId.name;
     const googleMapsLink = `https://www.google.com/maps?q=${location.lat},${location.lng}`;
-    const timestamp = new Date().toLocaleString('en-IN', { 
+    const timestamp = new Date().toLocaleString('en-IN', {
       timeZone: 'Asia/Kolkata',
       dateStyle: 'medium',
       timeStyle: 'short'
@@ -110,7 +110,7 @@ router.post('/trigger', async (req, res) => {
 
     // Prepare recipients list
     const recipients = medicalProfile.emergencyContacts.map(contact => ({
-      phone: `+91${contact.phone}`, // Add India country code
+      phone: `${contact.countryCode || '+91'}${contact.phone}`, // Use stored country code or default to +91
       name: contact.name
     }));
 
@@ -125,6 +125,19 @@ router.post('/trigger', async (req, res) => {
 
     // Save the alert
     await emergencyAlert.save();
+
+    // 🔴 Real-time: Notify authority dashboard instantly
+    const { getIO } = require('../utils/socket');
+    const io = getIO();
+    if (io) {
+      io.to('authority-room').emit('new-alert', {
+        alertNumber,
+        location: { lat: location.lat, lng: location.lng },
+        severity: 'unknown',
+        timestamp: new Date().toISOString(),
+        injuredCount: 0
+      });
+    }
 
     // Return success response
     res.status(201).json({
@@ -245,7 +258,7 @@ router.patch('/:alertNumber/status', async (req, res) => {
 
     // Find the alert
     const alert = await EmergencyAlert.findOne({ alertNumber });
-    
+
     if (!alert) {
       return res.status(404).json({
         success: false,
@@ -258,20 +271,20 @@ router.patch('/:alertNumber/status', async (req, res) => {
 
     // Update status
     alert.status = status;
-    
+
     if (status === 'dispatched' && !alert.dispatchedAt) {
       alert.dispatchedAt = new Date();
     }
-    
+
     if (status === 'resolved') {
       alert.resolvedAt = new Date();
       alert.resolvedBy = resolvedBy || 'Authority';
-      
+
       // Calculate response time in minutes
       const responseTime = Math.round((alert.resolvedAt - alert.timestamp) / (1000 * 60));
       alert.responseTime = responseTime;
     }
-    
+
     if (notes) {
       alert.notes = notes;
     }

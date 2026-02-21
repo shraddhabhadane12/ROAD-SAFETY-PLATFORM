@@ -1,0 +1,445 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Bites & Snake Bites - Emergency First Aid Training</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <style>
+        .video-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(220, 38, 38, 0.2);
+            padding: 15px;
+            z-index: 1000;
+            border: 3px solid #10b981;
+        }
+        
+        .video-container iframe {
+            width: 100%;
+            height: 225px;
+            border-radius: 10px;
+        }
+        
+        .video-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .video-tab {
+            padding: 8px 12px;
+            background: #fee2e2;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+            color: #059669;
+            font-weight: 600;
+        }
+        
+        .video-tab:hover {
+            background: #fecaca;
+            transform: translateY(-2px);
+        }
+        
+        .video-tab.active {
+            background: #10b981;
+            color: white;
+        }
+        
+        .content-wrapper {
+            margin-right: 440px;
+        }
+        
+        .bite-type-card {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+            border-left: 5px solid #10b981;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        .snake-icon, .dog-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+        
+        .warning-box {
+            background: #fef2f2;
+            border: 2px solid #10b981;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        .step-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #ef4444;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .step-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.15);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+        }
+        
+        @media (max-width: 1200px) {
+            .video-container {
+                position: relative;
+                top: 0;
+                right: 0;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            .content-wrapper {
+                margin-right: 0;
+            }
+        }
+        
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+            
+            header {
+                padding: 16px;
+            }
+            
+            header h1 {
+                font-size: 20px;
+            }
+            
+            .subtitle {
+                font-size: 14px;
+            }
+            
+            .video-container {
+                padding: 12px;
+                width: 100%;
+            }
+            
+            .video-container iframe {
+                height: 200px;
+            }
+            
+            .video-tab {
+                padding: 6px 10px;
+                font-size: 11px;
+            }
+            
+            .bite-type-card {
+                padding: 16px;
+                margin: 16px 0;
+            }
+            
+            .snake-icon, .dog-icon {
+                font-size: 36px;
+            }
+            
+            .warning-box {
+                padding: 16px;
+                margin: 16px 0;
+            }
+            
+            .warning-box h2 {
+                font-size: 18px;
+            }
+            
+            .step-card {
+                padding: 16px;
+                margin: 12px 0;
+            }
+            
+            .step-card h3 {
+                font-size: 16px;
+            }
+            
+            .step-card ul {
+                font-size: 14px;
+            }
+            
+            .step-card:hover {
+                transform: translateX(5px);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 18px;
+            }
+            
+            .video-container {
+                padding: 10px;
+            }
+            
+            .video-container iframe {
+                height: 180px;
+            }
+            
+            .video-tab {
+                padding: 5px 8px;
+                font-size: 10px;
+            }
+            
+            .bite-type-card {
+                padding: 12px;
+            }
+            
+            .step-card {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#10b981,#34d399);z-index:9999;transition:width 0.1s ease;"></div>
+
+    <!-- Floating Emergency Button -->
+    <a href="tel:112" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 4px 20px rgba(239,68,68,0.5);" aria-label="Call 112 Emergency">
+         Call 112
+    </a>
+
+    <div class="video-container">
+        <div class="video-tabs">
+            <button class="video-tab active" onclick="changeVideo('eDsfoxje3R8')">Snake (Hindi)</button>
+            <button class="video-tab" onclick="changeVideo('3uNOU6LQQ0M')">सांप काटना</button>
+            <button class="video-tab" onclick="changeVideo('23PVnRgLsK4')">सांप उपचार</button>
+            <button class="video-tab" onclick="changeVideo('IsWGi-Uw2Tg')">Snake (English)</button>
+            <button class="video-tab" onclick="changeVideo('lLkw4BXa7pQ')">St John WA</button>
+            <button class="video-tab" onclick="changeVideo('J5AeWWQ3eN0')">Dog Bites</button>
+            <button class="video-tab" onclick="changeVideo('k9W-7dusspQ')">Dog Hindi</button>
+            <button class="video-tab" onclick="changeVideo('iwLVsH5CN0o')">Medanta</button>
+            <button class="video-tab" onclick="changeVideo('KwE46k-ePjQ')">Animal Bites</button>
+            <button class="video-tab" onclick="changeVideo('7Fh3v5c6FY4')">Bites & Stings</button>
+        </div>
+        <iframe id="trainingVideo" src="https://www.youtube.com/embed/eDsfoxje3R8?rel=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+
+    <div class="content-wrapper">
+        <header>
+            <h1>🐍 Animal Bites & Snake Bites Emergency Response</h1>
+            <p class="subtitle">Critical First Aid for Venomous & Non-Venomous Bites</p>
+        </header>
+
+        <div class="warning-box">
+            <h2>⚠️ IMMEDIATE DANGER</h2>
+            <p><strong>Animal bites can cause severe infection, tissue damage, and in case of venomous snakes - life-threatening envenomation. Time is critical!</strong></p>
+        </div>
+
+        <div class="bite-type-card">
+            <div class="snake-icon">🐍</div>
+            <h2>SNAKE BITE EMERGENCY PROTOCOL</h2>
+            
+            <div class="step-card">
+                <h3>🚨 Step 1: Ensure Safety (0-30 seconds)</h3>
+                <ul>
+                    <li>Move victim away from snake immediately</li>
+                    <li>Do NOT attempt to catch or kill the snake</li>
+                    <li>Note snake's appearance (color, size, pattern) for medical team</li>
+                    <li>Keep victim calm and still</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>📞 Step 2: Call Emergency (Immediately)</h3>
+                <ul>
+                    <li><strong>India: 108 / 102</strong></li>
+                    <li>State: "Snake bite emergency"</li>
+                    <li>Provide exact location</li>
+                    <li>Describe snake if possible</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🩹 Step 3: Immediate First Aid</h3>
+                <ul>
+                    <li><strong>Keep victim STILL</strong> - movement spreads venom</li>
+                    <li>Remove jewelry, watches from affected limb</li>
+                    <li>Position bitten area below heart level</li>
+                    <li>Apply pressure immobilization bandage (if trained)</li>
+                    <li>Wrap firmly from bite site upward (like sprain bandage)</li>
+                    <li>Immobilize limb with splint</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>❌ NEVER DO THESE:</h3>
+                <ul>
+                    <li>❌ Do NOT cut the bite wound</li>
+                    <li>❌ Do NOT try to suck out venom</li>
+                    <li>❌ Do NOT apply ice or tourniquet</li>
+                    <li>❌ Do NOT give alcohol or caffeine</li>
+                    <li>❌ Do NOT apply electric shock</li>
+                    <li>❌ Do NOT use traditional remedies</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🏥 Step 4: Monitor & Transport</h3>
+                <ul>
+                    <li>Monitor breathing and consciousness</li>
+                    <li>Note time of bite</li>
+                    <li>Watch for symptoms: swelling, pain, nausea, difficulty breathing</li>
+                    <li>Transport victim lying down</li>
+                    <li>Keep affected limb immobilized</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bite-type-card">
+            <div class="dog-icon">🐕</div>
+            <h2>DOG BITE & ANIMAL BITE PROTOCOL</h2>
+            
+            <div class="step-card">
+                <h3>🚨 Step 1: Stop Bleeding (0-2 minutes)</h3>
+                <ul>
+                    <li>Wash hands before touching wound</li>
+                    <li>Apply direct pressure with clean cloth</li>
+                    <li>Elevate wounded area above heart</li>
+                    <li>Continue pressure for 5-10 minutes</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🧼 Step 2: Clean Wound (2-5 minutes)</h3>
+                <ul>
+                    <li>Wash wound with soap and running water for 10-15 minutes</li>
+                    <li>Flush thoroughly to remove saliva and bacteria</li>
+                    <li>Apply antiseptic solution (Betadine/Dettol)</li>
+                    <li>Do NOT close wound with bandage initially</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>💉 Step 3: Seek Medical Care (URGENT)</h3>
+                <ul>
+                    <li><strong>ALL animal bites need medical evaluation</strong></li>
+                    <li>Risk of rabies infection</li>
+                    <li>Need for anti-rabies vaccination</li>
+                    <li>Possible tetanus shot required</li>
+                    <li>Antibiotics may be needed</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>📋 Step 4: Document Information</h3>
+                <ul>
+                    <li>Type of animal (dog, cat, monkey, etc.)</li>
+                    <li>Vaccination status of animal (if known)</li>
+                    <li>Circumstances of bite</li>
+                    <li>Owner information (if available)</li>
+                    <li>Time and date of incident</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🏥 Step 5: Rabies Prevention Protocol</h3>
+                <ul>
+                    <li><strong>Post-Exposure Prophylaxis (PEP) Schedule:</strong></li>
+                    <li>Day 0: First dose + Rabies Immunoglobulin (if severe)</li>
+                    <li>Day 3: Second dose</li>
+                    <li>Day 7: Third dose</li>
+                    <li>Day 14: Fourth dose</li>
+                    <li>Day 28: Fifth dose (if needed)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <h2>🚑 WHEN TO CALL EMERGENCY IMMEDIATELY</h2>
+            <ul>
+                <li>✓ Any snake bite (venomous or unknown)</li>
+                <li>✓ Deep puncture wounds</li>
+                <li>✓ Bite on face, neck, or hands</li>
+                <li>✓ Uncontrolled bleeding</li>
+                <li>✓ Signs of infection (redness, swelling, pus, fever)</li>
+                <li>✓ Victim has diabetes or immune problems</li>
+                <li>✓ Animal appeared rabid or wild</li>
+            </ul>
+        </div>
+
+        <div class="bite-type-card">
+            <h2>🇮🇳 India-Specific Information</h2>
+            <div class="step-card">
+                <h3>Common Venomous Snakes in India:</h3>
+                <ul>
+                    <li>🐍 Cobra (Naja naja)</li>
+                    <li>🐍 Krait (Bungarus)</li>
+                    <li>🐍 Russell's Viper (Daboia russelii)</li>
+                    <li>🐍 Saw-scaled Viper (Echis carinatus)</li>
+                </ul>
+            </div>
+            <div class="step-card">
+                <h3>Anti-Venom Availability:</h3>
+                <ul>
+                    <li>Available at government hospitals</li>
+                    <li>Primary Health Centers (PHCs)</li>
+                    <li>District hospitals</li>
+                    <li>Major private hospitals</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function changeVideo(videoId) {
+            // Add autoplay parameter to make video play when tab is clicked
+            document.getElementById('trainingVideo').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            
+            document.querySelectorAll('.video-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+    </script>
+
+    <script>
+        // Reading progress bar
+        window.addEventListener('scroll', function() {
+            var el = document.getElementById('reading-progress');
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            el.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        });
+    </script>
+</body>
+</html>

@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
 import './index.css';
 import { validateEnvironmentVariables } from './utils/validateEnv.js';
+import { LanguageProvider } from './contexts/LanguageContext.jsx';
 
 // Validate environment variables before starting the app
 try {
@@ -57,6 +58,8 @@ try {
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <App />
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>
   </React.StrictMode>,
 );

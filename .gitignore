@@ -2,6 +2,7 @@
 .env
 .env.local
 .env.*.local
+*.env
 
 # Dependencies
 node_modules/
@@ -29,3 +30,42 @@ coverage/
 # Temporary files
 *.tmp
 *.temp
+
+# Large media files
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# ML models (if large)
+*.h5
+*.pkl
+*.pth
+*.onnx
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Documentation (development only)
+*_IMPROVEMENTS.md
+*_DIAGRAM_DATA.md
+REFACTORING*.md

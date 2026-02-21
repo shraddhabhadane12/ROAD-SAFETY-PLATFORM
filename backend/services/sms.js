@@ -4,10 +4,15 @@ const twilio = require('twilio');
 const accountSid = process.env.TWILIO_ACCOUNT_SID;
 const authToken = process.env.TWILIO_AUTH_TOKEN;
 const twilioPhoneNumber = process.env.TWILIO_PHONE_NUMBER;
+const messagingServiceSid = process.env.TWILIO_MESSAGING_SERVICE_SID;
 
 // Validate Twilio configuration on module load
-if (!accountSid || !authToken || !twilioPhoneNumber) {
+if (!accountSid || !authToken) {
   console.warn('Warning: Twilio credentials not configured. SMS functionality will not work.');
+}
+
+if (!twilioPhoneNumber && !messagingServiceSid) {
+  console.warn('Warning: Neither TWILIO_PHONE_NUMBER nor TWILIO_MESSAGING_SERVICE_SID configured. SMS functionality will not work.');
 }
 
 // Only initialize Twilio client if credentials are valid (start with AC for accountSid)
@@ -61,12 +66,26 @@ async function sendSMS(to, message, attempt = 1) {
   }
 
   try {
-    // Attempt to send SMS via Twilio
-    const response = await client.messages.create({
+    // Prepare message options
+    const messageOptions = {
       body: message,
-      from: twilioPhoneNumber,
       to: to
-    });
+    };
+
+    // Use MessagingServiceSid if available, otherwise use phone number
+    if (messagingServiceSid) {
+      messageOptions.messagingServiceSid = messagingServiceSid;
+    } else if (twilioPhoneNumber) {
+      messageOptions.from = twilioPhoneNumber;
+    } else {
+      return {
+        success: false,
+        error: 'Neither MessagingServiceSid nor phone number configured'
+      };
+    }
+
+    // Attempt to send SMS via Twilio
+    const response = await client.messages.create(messageOptions);
 
     console.log(`SMS sent successfully to ${to} (attempt ${attempt}): ${response.sid}`);
     return {

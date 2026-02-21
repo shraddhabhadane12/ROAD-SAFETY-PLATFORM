@@ -1,0 +1,605 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flood Rescue Training | Interactive Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 50%, #0ea5e9 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            text-align: center;
+            border: 3px solid #0ea5e9;
+        }
+
+        h1 {
+            color: #0369a1;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.3rem;
+        }
+
+        .emergency-banner {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            border: 3px solid #0ea5e9;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(14,165,233,0.3);
+            animation: pulse-border 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { border-color: #0ea5e9; }
+            50% { border-color: #0284c7; }
+        }
+
+        .video-sidebar {
+            position: fixed;
+            top: 120px;
+            right: 20px;
+            width: 380px;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+            z-index: 1000;
+            border: 3px solid #0ea5e9;
+        }
+
+        .video-sidebar h3 {
+            color: #0369a1;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+
+        .video-mini {
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .video-mini:hover {
+            transform: scale(1.05);
+        }
+
+        .video-mini iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+        }
+
+        .video-label {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+            color: white;
+            padding: 8px;
+            font-size: 0.85rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .video-label.hindi {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .main-content {
+            margin-right: 420px;
+        }
+
+        .section {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border: 2px solid #e0f2fe;
+        }
+
+        .section-title {
+            color: #0369a1;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 3px solid #0ea5e9;
+            padding-bottom: 15px;
+        }
+
+        .avatar-container {
+            display: flex;
+            gap: 25px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .avatar-card {
+            flex: 1;
+            min-width: 280px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            padding: 30px;
+            border-radius: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 8px 25px rgba(14,165,233,0.4);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .avatar-card:nth-child(2) {
+            animation-delay: 0.5s;
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+        }
+
+        .avatar-card:nth-child(3) {
+            animation-delay: 1s;
+            background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 100%);
+        }
+
+        .avatar-icon {
+            font-size: 4.5rem;
+            text-align: center;
+            margin-bottom: 15px;
+            animation: pulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .avatar-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .avatar-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .flood-animation {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+            border: 3px solid #0ea5e9;
+        }
+
+        .demo-title {
+            font-size: 2.2rem;
+            color: #0369a1;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .flood-demo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .water-level {
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(180deg, #e0f2fe 0%, #0ea5e9 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            animation: water-rise 3s ease-in-out infinite;
+        }
+
+        @keyframes water-rise {
+            0%, 100% { height: 150px; }
+            50% { height: 200px; }
+        }
+
+        .person-icon {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4rem;
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .step-card {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 3px solid #0ea5e9;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(14,165,233,0.4);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            color: white;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            box-shadow: 0 5px 15px rgba(3,105,161,0.4);
+        }
+
+        .step-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .step-description {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .stats-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 200px;
+            border: 3px solid #0ea5e9;
+            box-shadow: 0 5px 20px rgba(14,165,233,0.3);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #0369a1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(3,105,161,0.4);
+        }
+
+        .back-button:hover {
+            background: linear-gradient(135deg, #075985 0%, #0369a1 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(3,105,161,0.5);
+        }
+
+        @media (max-width: 1200px) {
+            .video-sidebar {
+                position: relative;
+                top: 0;
+                right: 0;
+                width: 100%;
+                margin-bottom: 30px;
+            }
+
+            .main-content {
+                margin-right: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .flood-demo {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#10b981,#34d399);z-index:9999;transition:width 0.1s ease;"></div>
+
+    <!-- Floating Emergency Button -->
+    <a href="tel:112" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 4px 20px rgba(239,68,68,0.5);" aria-label="Call 112 Emergency">
+         Call 112
+    </a>
+
+    <div class="container">
+        <header>
+            <h1>🌊 Flood Rescue & Safety Training</h1>
+            <p class="subtitle">Interactive Visual Guide with Expert Video Tutorials</p>
+        </header>
+
+        <div class="emergency-banner">
+            <strong>⚠️ FLOOD EMERGENCY? Call 112 (NDRF: 1070) immediately!</strong> Move to higher ground. Never walk/drive through floodwater.
+        </div>
+
+        <!-- Video Sidebar -->
+        <div class="video-sidebar">
+            <h3>📹 Video Tutorials</h3>
+            
+            <div class="video-mini">
+                <iframe src="https://www.youtube.com/embed/msGasJkSvzE" allowfullscreen></iframe>
+                <div class="video-label">Flood Rescue Training</div>
+            </div>
+
+            <div class="video-mini">
+                <iframe src="https://www.youtube.com/embed/hRVikYsO0pY" allowfullscreen></iframe>
+                <div class="video-label">Emergency Flood Rescue</div>
+            </div>
+
+            <div class="video-mini">
+                <iframe src="https://www.youtube.com/embed/WFpn6Z0a0uc" allowfullscreen></iframe>
+                <div class="video-label">Flash Flood Safety (WHO)</div>
+            </div>
+
+            <div class="video-mini">
+                <iframe src="https://www.youtube.com/embed/8uVEwnIHHWk" allowfullscreen></iframe>
+                <div class="video-label hindi">बाढ़ के दौरान क्या करें (NDMA)</div>
+            </div>
+
+            <div class="video-mini">
+                <iframe src="https://www.youtube.com/embed/ndeseIf8unc" allowfullscreen></iframe>
+                <div class="video-label hindi">बाढ़ में क्या करें (Hindi)</div>
+            </div>
+
+            <div class="video-mini">
+                <iframe src="https://www.youtube.com/embed/PwINgC1pqlM" allowfullscreen></iframe>
+                <div class="video-label">Stay Safe During Flood</div>
+            </div>
+
+            <div class="video-mini">
+                <iframe src="https://www.youtube.com/embed/wLYGErZo9FQ" allowfullscreen></iframe>
+                <div class="video-label">Flood Preparedness First Aid</div>
+            </div>
+
+            <div class="video-mini">
+                <iframe src="https://www.youtube.com/embed/xYcovNMgMjE" allowfullscreen></iframe>
+                <div class="video-label hindi">पानी में डूबने पर उपचार (Hindi)</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Avatar Guides -->
+            <div class="section">
+                <h2 class="section-title">👥 Meet Your Flood Safety Experts</h2>
+                
+                <div class="avatar-container">
+                    <div class="avatar-card">
+                        <div class="avatar-icon">🚤</div>
+                        <div class="avatar-title">NDRF Commander Singh</div>
+                        <div class="avatar-text">
+                            "Namaste! I'm NDRF Commander Singh. In floods, NEVER walk or drive through water - just 6 inches can knock you down, 2 feet can sweep away a car! Move to higher ground immediately. If trapped, go to the highest floor. Signal for help with bright cloth or flashlight."
+                        </div>
+                    </div>
+
+                    <div class="avatar-card">
+                        <div class="avatar-icon">🆘</div>
+                        <div class="avatar-title">Rescue Diver Priya</div>
+                        <div class="avatar-text">
+                            "Hello! I'm Rescue Diver Priya. If someone is in water: REACH (use stick/rope), THROW (flotation device), ROW (boat if available), GO (swim only if trained). Never jump in to save someone unless you're a trained swimmer - you'll both drown. Call NDRF 1070!"
+                        </div>
+                    </div>
+
+                    <div class="avatar-card">
+                        <div class="avatar-icon">💧</div>
+                        <div class="avatar-title">Dr. Waterwise</div>
+                        <div class="avatar-text">
+                            "Hi! I'm Dr. Waterwise. Floodwater is contaminated with sewage, chemicals, and debris. Avoid contact. If rescued from water, check for hypothermia (shivering, confusion). Remove wet clothes, wrap in dry blankets. If not breathing, start CPR immediately. Get medical help!"
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animated Demonstration -->
+            <div class="flood-animation">
+                <h2 class="demo-title">🎬 Flood Safety Animation</h2>
+                
+                <div class="flood-demo">
+                    <div class="water-level">
+                        <div class="person-icon">🧍</div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="stat-number">6"</div>
+                        <div class="stat-label">Can Knock<br>You Down</div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="stat-number">2'</div>
+                        <div class="stat-label">Can Sweep<br>Away Car</div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="stat-number">⬆️</div>
+                        <div class="stat-label">Move to<br>Higher Ground</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Safety Steps -->
+            <div class="section">
+                <h2 class="section-title">📋 Flood Safety Steps</h2>
+                
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Move to Higher Ground</div>
+                        <div class="step-description">Immediately go to highest floor or elevated area. Don't wait for instructions if water is rising.</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Call for Help</div>
+                        <div class="step-description">Call 112 or NDRF 1070. Give your location. Signal with bright cloth or flashlight.</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Never Walk Through Water</div>
+                        <div class="step-description">6 inches can knock you down. Water hides dangers: holes, debris, live wires, sewage.</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Don't Drive Through Floods</div>
+                        <div class="step-description">Turn around, don't drown! 2 feet of water can sweep away most vehicles.</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">5</div>
+                        <div class="step-title">Avoid Electrical Hazards</div>
+                        <div class="step-description">Stay away from power lines. Don't touch electrical equipment if wet. Turn off power if safe.</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">6</div>
+                        <div class="step-title">After Rescue Care</div>
+                        <div class="step-description">Remove wet clothes. Warm gradually. Check for injuries. Avoid contaminated water. Get medical help.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Water Rescue Method -->
+            <div class="section">
+                <h2 class="section-title">🆘 Water Rescue: REACH, THROW, ROW, GO</h2>
+                
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-title">REACH</div>
+                        <div class="step-description">Use stick, rope, or clothing. Lie down to avoid being pulled in. Keep yourself safe!</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-title">THROW</div>
+                        <div class="step-description">Throw flotation device, rope, or anything that floats. Aim behind them so current brings it.</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-title">ROW</div>
+                        <div class="step-description">Use boat if available and safe. Approach from downstream. Wear life jacket.</div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-title">GO (Last Resort)</div>
+                        <div class="step-description">Only if trained swimmer with flotation device. Most drownings happen trying to save others!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin: 50px 0;">
+                <a href="index.html" class="back-button">← Back to Main Manual</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Interactive step cards
+        document.querySelectorAll('.step-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 300);
+            });
+        });
+    </script>
+
+    <script>
+        // Reading progress bar
+        window.addEventListener('scroll', function() {
+            var el = document.getElementById('reading-progress');
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            el.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        });
+    </script>
+</body>
+</html>

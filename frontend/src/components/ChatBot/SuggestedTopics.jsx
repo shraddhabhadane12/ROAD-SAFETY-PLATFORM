@@ -15,7 +15,7 @@ const SuggestedTopics = ({ onTopicClick }) => {
         <button
           key={topic.id}
           onClick={() => onTopicClick(topic.text)}
-          className="bg-white hover:bg-blue-50 border border-gray-300 hover:border-blue-400 text-gray-700 hover:text-blue-700 rounded-full px-3 py-2 text-xs font-medium transition-colors flex items-center gap-1 shadow-sm"
+          className="bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-white/20 text-gray-300 hover:text-white rounded-xl px-3 py-2 text-xs font-medium transition-all flex items-center gap-1.5"
         >
           <span>{topic.icon}</span>
           <span>{topic.text}</span>

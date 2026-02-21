@@ -1,0 +1,399 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemical Exposure - Emergency First Aid Training</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <style>
+        .video-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(168, 85, 247, 0.2);
+            padding: 15px;
+            z-index: 1000;
+            border: 3px solid #a855f7;
+        }
+        
+        .video-container iframe {
+            width: 100%;
+            height: 225px;
+            border-radius: 10px;
+        }
+        
+        .video-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .video-tab {
+            padding: 8px 12px;
+            background: #f3e8ff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+            color: #6b21a8;
+            font-weight: 600;
+        }
+        
+        .video-tab:hover {
+            background: #e9d5ff;
+            transform: translateY(-2px);
+        }
+        
+        .video-tab.active {
+            background: #a855f7;
+            color: white;
+        }
+        
+        .content-wrapper {
+            margin-right: 440px;
+        }
+        
+        .chemical-card {
+            background: linear-gradient(135deg, #faf5ff 0%, #ffffff 100%);
+            border-left: 5px solid #a855f7;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        .hazard-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: rotate 4s linear infinite;
+        }
+        
+        .warning-box {
+            background: #fef2f2;
+            border: 2px solid #10b981;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        .step-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #c084fc;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .step-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 20px rgba(168, 85, 247, 0.15);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+        }
+        
+        @media (max-width: 1200px) {
+            .video-container {
+                position: relative;
+                top: 0;
+                right: 0;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            .content-wrapper {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#10b981,#34d399);z-index:9999;transition:width 0.1s ease;"></div>
+
+    <!-- Floating Emergency Button -->
+    <a href="tel:112" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 4px 20px rgba(239,68,68,0.5);" aria-label="Call 112 Emergency">
+         Call 112
+    </a>
+
+    <div class="video-container">
+        <div class="video-tabs">
+            <button class="video-tab active" onclick="changeVideo('2J62Mou-H74')">Basics</button>
+            <button class="video-tab" onclick="changeVideo('YvrFxTF4988')">Procedures</button>
+            <button class="video-tab" onclick="changeVideo('_M8KR2kbXqo')">Preparedness</button>
+            <button class="video-tab" onclick="changeVideo('PgGUSAM6XJw')">Poisoning</button>
+            <button class="video-tab" onclick="changeVideo('Zo0VK1tJHAM')">Chem Poison</button>
+            <button class="video-tab" onclick="changeVideo('Y-SF05BQ6oA')">Chem Burns</button>
+            <button class="video-tab" onclick="changeVideo('gzDKgc7z9RQ')">Treatment</button>
+        </div>
+        <iframe id="trainingVideo" src="https://www.youtube.com/embed/2J62Mou-H74" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <div class="content-wrapper">
+        <header>
+            <h1>☣️ Chemical Exposure Emergency Response</h1>
+            <p class="subtitle">Critical First Aid for Chemical Accidents</p>
+        </header>
+
+        <div class="warning-box">
+            <h2>⚠️ HAZARDOUS MATERIALS - EXTREME CAUTION</h2>
+            <p><strong>Chemical exposure can cause burns, poisoning, respiratory failure, and death. Protect yourself first! Do not become a second victim!</strong></p>
+        </div>
+
+        <div class="chemical-card">
+            <div class="hazard-icon">☣️</div>
+            <h2>CHEMICAL EMERGENCY PROTOCOL</h2>
+            
+            <div class="step-card">
+                <h3>🛡️ Step 1: PROTECT YOURSELF (0-30 seconds)</h3>
+                <ul>
+                    <li><strong>DO NOT rush in without protection</strong></li>
+                    <li>Assess the scene for safety</li>
+                    <li>Identify the chemical if possible</li>
+                    <li>Check wind direction (stay upwind)</li>
+                    <li>Wear protective equipment if available:
+                        <ul>
+                            <li>Gloves</li>
+                            <li>Mask/respirator</li>
+                            <li>Eye protection</li>
+                            <li>Protective clothing</li>
+                        </ul>
+                    </li>
+                    <li>If no protection available, call professionals</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>📞 Step 2: Call Emergency (Immediately)</h3>
+                <ul>
+                    <li><strong>India: 108 / 102</strong></li>
+                    <li><strong>Fire Brigade: 101</strong></li>
+                    <li><strong>National Poison Information Centre: 1800-11-4477</strong></li>
+                    <li>State: "Chemical exposure emergency"</li>
+                    <li>Identify chemical if known</li>
+                    <li>Describe symptoms</li>
+                    <li>Provide exact location</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🚶 Step 3: Remove Victim from Exposure</h3>
+                <ul>
+                    <li>Move to fresh air immediately</li>
+                    <li>Move upwind from chemical source</li>
+                    <li>Avoid contaminating yourself</li>
+                    <li>Keep others away from contaminated area</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🚿 Step 4: Decontamination (Type-Specific)</h3>
+                <ul>
+                    <li><strong>Skin Contact:</strong>
+                        <ul>
+                            <li>Remove contaminated clothing immediately</li>
+                            <li>Brush off dry chemicals first (don't add water)</li>
+                            <li>Flush with large amounts of water (15-20 minutes)</li>
+                            <li>Use safety shower if available</li>
+                            <li>Do NOT use neutralizing agents unless instructed</li>
+                        </ul>
+                    </li>
+                    <li><strong>Eye Contact:</strong>
+                        <ul>
+                            <li>Flush eyes immediately with water</li>
+                            <li>Continue for at least 15-20 minutes</li>
+                            <li>Hold eyelids open</li>
+                            <li>Use eyewash station if available</li>
+                            <li>Remove contact lenses</li>
+                        </ul>
+                    </li>
+                    <li><strong>Inhalation:</strong>
+                        <ul>
+                            <li>Move to fresh air immediately</li>
+                            <li>Loosen tight clothing</li>
+                            <li>Monitor breathing</li>
+                            <li>Give oxygen if trained and available</li>
+                        </ul>
+                    </li>
+                    <li><strong>Ingestion:</strong>
+                        <ul>
+                            <li>Do NOT induce vomiting unless instructed</li>
+                            <li>Rinse mouth with water</li>
+                            <li>Do NOT give anything by mouth if unconscious</li>
+                            <li>Save chemical container/label</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🏥 Step 5: Monitor & Treat</h3>
+                <ul>
+                    <li>Check ABC: Airway, Breathing, Circulation</li>
+                    <li>Monitor vital signs</li>
+                    <li>Treat for shock if needed</li>
+                    <li>Cover chemical burns with dry, sterile dressing</li>
+                    <li>Keep victim calm and still</li>
+                    <li>Save chemical container/label for medical team</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>❌ NEVER DO THESE:</h3>
+                <ul>
+                    <li>❌ Do NOT enter contaminated area without protection</li>
+                    <li>❌ Do NOT use neutralizing agents without expert guidance</li>
+                    <li>❌ Do NOT induce vomiting for ingested chemicals</li>
+                    <li>❌ Do NOT apply ointments to chemical burns</li>
+                    <li>❌ Do NOT contaminate yourself</li>
+                    <li>❌ Do NOT delay decontamination</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chemical-card">
+            <h2>☣️ COMMON CHEMICAL HAZARDS</h2>
+            
+            <div class="step-card">
+                <h3>🏭 Industrial Chemicals:</h3>
+                <ul>
+                    <li>Acids (sulfuric, hydrochloric, nitric)</li>
+                    <li>Alkalis (sodium hydroxide, ammonia)</li>
+                    <li>Solvents (benzene, toluene)</li>
+                    <li>Pesticides and insecticides</li>
+                    <li>Heavy metals (mercury, lead)</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🏠 Household Chemicals:</h3>
+                <ul>
+                    <li>Bleach and cleaning agents</li>
+                    <li>Drain cleaners</li>
+                    <li>Toilet bowl cleaners</li>
+                    <li>Oven cleaners</li>
+                    <li>Paint thinners</li>
+                    <li>Pesticides</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>⚠️ Danger Signs:</h3>
+                <ul>
+                    <li>Difficulty breathing</li>
+                    <li>Chest pain</li>
+                    <li>Severe burns</li>
+                    <li>Confusion or unconsciousness</li>
+                    <li>Seizures</li>
+                    <li>Vision problems</li>
+                    <li>Severe pain</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chemical-card">
+            <h2>🇮🇳 India-Specific Information</h2>
+            
+            <div class="step-card">
+                <h3>📞 Emergency Contacts:</h3>
+                <ul>
+                    <li><strong>National Poison Information Centre: 1800-11-4477</strong></li>
+                    <li><strong>AIIMS Poison Centre: 1800-11-6117</strong></li>
+                    <li><strong>Ambulance: 108 / 102</strong></li>
+                    <li><strong>Fire Brigade: 101</strong></li>
+                    <li><strong>Disaster Management: 1078</strong></li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🏭 Common Industrial Accidents:</h3>
+                <ul>
+                    <li>Chemical plant leaks</li>
+                    <li>Gas leaks (chlorine, ammonia)</li>
+                    <li>Pesticide exposure in agriculture</li>
+                    <li>Industrial waste exposure</li>
+                    <li>Transportation accidents</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3>🛡️ Prevention & Safety:</h3>
+                <ul>
+                    <li>Store chemicals properly (locked, labeled)</li>
+                    <li>Keep household chemicals away from children</li>
+                    <li>Never mix cleaning products</li>
+                    <li>Use chemicals in well-ventilated areas</li>
+                    <li>Wear protective equipment when handling</li>
+                    <li>Read labels and safety instructions</li>
+                    <li>Keep emergency numbers handy</li>
+                    <li>Have safety shower/eyewash in workplaces</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <h2>🚑 CALL EMERGENCY IMMEDIATELY FOR:</h2>
+            <ul>
+                <li>✓ Any chemical exposure with symptoms</li>
+                <li>✓ Difficulty breathing</li>
+                <li>✓ Loss of consciousness</li>
+                <li>✓ Severe burns</li>
+                <li>✓ Eye exposure to chemicals</li>
+                <li>✓ Ingestion of chemicals</li>
+                <li>✓ Large area of skin exposure</li>
+                <li>✓ Unknown chemical exposure</li>
+            </ul>
+            <p><strong>Time is critical! Immediate decontamination and medical care can prevent serious injury or death.</strong></p>
+        </div>
+    </div>
+
+    <script>
+        function changeVideo(videoId) {
+            // Add autoplay parameter to make video play when tab is clicked
+            document.getElementById('trainingVideo').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            
+            document.querySelectorAll('.video-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+    </script>
+
+    <script>
+        // Reading progress bar
+        window.addEventListener('scroll', function() {
+            var el = document.getElementById('reading-progress');
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            el.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        });
+    </script>
+</body>
+</html>

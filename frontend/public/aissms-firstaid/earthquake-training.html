@@ -1,0 +1,551 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earthquake Survival Training | Interactive Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            text-align: center;
+            border: 3px solid #f59e0b;
+        }
+
+        h1 {
+            color: #b45309;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle { color: #666; font-size: 1.3rem; }
+
+        .emergency-banner {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 3px solid #f59e0b;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(245,158,11,0.3);
+            animation: pulse-border 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { border-color: #f59e0b; }
+            50% { border-color: #d97706; }
+        }
+
+        .video-section {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border: 3px solid #fef3c7;
+        }
+
+        .video-section h2 {
+            color: #b45309;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 3px solid #f59e0b;
+            padding-bottom: 15px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 20px 0;
+        }
+
+        .video-card {
+            background: #fef3c7;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 2px solid #f59e0b;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(245,158,11,0.3);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-label {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 12px;
+            font-size: 0.95rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .video-label.hindi {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .section {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border: 2px solid #fef3c7;
+        }
+
+        .section-title {
+            color: #b45309;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 3px solid #f59e0b;
+            padding-bottom: 15px;
+        }
+
+        .avatar-container {
+            display: flex;
+            gap: 25px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .avatar-card {
+            flex: 1;
+            min-width: 280px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            padding: 30px;
+            border-radius: 20px;
+            color: white;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 8px 25px rgba(245,158,11,0.4);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .avatar-card:nth-child(2) {
+            animation-delay: 0.5s;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        }
+
+        .avatar-card:nth-child(3) {
+            animation-delay: 1s;
+            background: linear-gradient(135deg, #fcd34d 0%, #fbbf24 100%);
+        }
+
+        .avatar-icon {
+            font-size: 4.5rem;
+            text-align: center;
+            margin-bottom: 15px;
+            animation: pulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .avatar-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .avatar-text { font-size: 1.05rem; line-height: 1.8; }
+
+        .earthquake-animation {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+            border: 3px solid #f59e0b;
+        }
+
+        .demo-title {
+            font-size: 2.2rem;
+            color: #b45309;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .earthquake-demo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .building {
+            width: 150px;
+            height: 200px;
+            background: linear-gradient(135deg, #78716c 0%, #57534e 100%);
+            border-radius: 10px;
+            position: relative;
+            animation: shake 0.5s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-10px) rotate(-2deg); }
+            75% { transform: translateX(10px) rotate(2deg); }
+        }
+
+        .person-under-table {
+            font-size: 4rem;
+            animation: duck 2s ease-in-out infinite;
+        }
+
+        @keyframes duck {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .step-card {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 3px solid #f59e0b;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(245,158,11,0.4);
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            box-shadow: 0 5px 15px rgba(180,83,9,0.4);
+        }
+
+        .step-title { font-size: 1.4rem; font-weight: bold; margin-bottom: 12px; }
+        .step-description { font-size: 1rem; line-height: 1.6; }
+
+        .stats-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 200px;
+            border: 3px solid #f59e0b;
+            box-shadow: 0 5px 20px rgba(245,158,11,0.3);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #b45309;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .stat-label { color: #666; font-size: 1.1rem; margin-top: 8px; font-weight: 600; }
+
+        .back-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(180,83,9,0.4);
+        }
+
+        .back-button:hover {
+            background: linear-gradient(135deg, #92400e 0%, #b45309 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(180,83,9,0.5);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .section-title { font-size: 1.6rem; }
+            .video-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#10b981,#34d399);z-index:9999;transition:width 0.1s ease;"></div>
+
+    <!-- Floating Emergency Button -->
+    <a href="tel:112" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 4px 20px rgba(239,68,68,0.5);" aria-label="Call 112 Emergency">
+         Call 112
+    </a>
+
+    <div class="container">
+        <header>
+            <h1>🌍 Earthquake Survival Training</h1>
+            <p class="subtitle">Interactive Visual Guide with Expert Video Tutorials</p>
+        </header>
+
+        <div class="emergency-banner">
+            <strong>⚠️ EARTHQUAKE? DROP, COVER, HOLD ON!</strong> Call 112 after shaking stops. Stay away from buildings.
+        </div>
+
+        <!-- Videos at Top -->
+        <div class="video-section">
+            <h2>📹 Earthquake Safety Video Tutorials</h2>
+            
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/H1N2FUG2KaU" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-label">Earthquake Safety Tips - Before, During & After</div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/KbxLJ0CE6lA" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-label">Drop, Cover & Hold On Demonstration</div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/KxyxXtydbOE" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-label">Earthquake Preparedness & Survival Guide</div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/F6lT3LqJLCg" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-label hindi">भूकंप में क्या करें (Hindi)</div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/M8Ql8z4qJ2I" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-label">First Aid After Earthquake</div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/NJq_5fda-Fs" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-label">How to Treat Earthquake Injuries</div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/PvwmvF8kmk4" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-label">Survival First Aid for Disasters</div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/_VPe4b3J8Nw" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-label">Earthquake Drill - Office/School</div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/yx1Uu4mL_5Y" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-label">Earthquake Preparedness Training</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Avatar Guides -->
+        <div class="section">
+            <h2 class="section-title">👥 Meet Your Earthquake Safety Experts</h2>
+            
+            <div class="avatar-container">
+                <div class="avatar-card">
+                    <div class="avatar-icon">🏗️</div>
+                    <div class="avatar-title">Seismologist Dr. Sharma</div>
+                    <div class="avatar-text">
+                        "Namaste! I'm Dr. Sharma. When earthquake strikes: DROP to ground, take COVER under sturdy table, HOLD ON until shaking stops. Don't run outside during shaking - most injuries happen from falling objects. Stay where you are and protect your head and neck!"
+                    </div>
+                </div>
+
+                <div class="avatar-card">
+                    <div class="avatar-icon">🛡️</div>
+                    <div class="avatar-title">Safety Officer Priya</div>
+                    <div class="avatar-text">
+                        "Hello! I'm Safety Officer Priya. After earthquake: Expect aftershocks! Check for injuries, gas leaks, and structural damage. Don't use elevators. If building is damaged, evacuate carefully. Stay away from damaged buildings - they can collapse in aftershocks!"
+                    </div>
+                </div>
+
+                <div class="avatar-card">
+                    <div class="avatar-icon">🚒</div>
+                    <div class="avatar-title">NDRF Commander Singh</div>
+                    <div class="avatar-text">
+                        "Hi! I'm Commander Singh. If trapped: Don't shout (wastes energy). Tap on pipes or walls. Use whistle if you have one. Cover mouth with cloth to avoid dust. Stay calm and wait for rescue. We WILL find you!"
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animated Demonstration -->
+        <div class="earthquake-animation">
+            <h2 class="demo-title">🎬 Drop, Cover, Hold On Animation</h2>
+            
+            <div class="earthquake-demo">
+                <div class="building"></div>
+                
+                <div style="font-size: 4rem; color: #b45309;">→</div>
+                
+                <div class="person-under-table">🧍‍♂️🪑</div>
+
+                <div class="stats-box">
+                    <div class="stat-number">DROP</div>
+                    <div class="stat-label">To Ground</div>
+                </div>
+
+                <div class="stats-box">
+                    <div class="stat-number">COVER</div>
+                    <div class="stat-label">Under Table</div>
+                </div>
+
+                <div class="stats-box">
+                    <div class="stat-number">HOLD</div>
+                    <div class="stat-label">Until Stops</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Safety Steps -->
+        <div class="section">
+            <h2 class="section-title">📋 Earthquake Safety Steps</h2>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-title">DROP</div>
+                    <div class="step-description">Drop to hands and knees immediately. This prevents being knocked down.</div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-title">COVER</div>
+                    <div class="step-description">Get under sturdy table or desk. Cover head and neck with arms if no shelter.</div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-title">HOLD ON</div>
+                    <div class="step-description">Hold onto shelter. Be ready to move with it. Stay until shaking stops.</div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Stay Indoors</div>
+                    <div class="step-description">Don't run outside during shaking. Most injuries from falling objects near exits.</div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <div class="step-title">After Shaking Stops</div>
+                    <div class="step-description">Check for injuries. Look for damage. Expect aftershocks. Be ready to drop again.</div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">6</div>
+                    <div class="step-title">Evacuate if Needed</div>
+                    <div class="step-description">If building damaged, evacuate carefully. Use stairs, not elevators. Watch for falling debris.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div style="text-align: center; margin: 50px 0;">
+            <a href="index.html" class="back-button">← Back to Main Manual</a>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.step-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(1.1)';
+                setTimeout(() => { this.style.transform = ''; }, 300);
+            });
+        });
+    </script>
+
+    <script>
+        // Reading progress bar
+        window.addEventListener('scroll', function() {
+            var el = document.getElementById('reading-progress');
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            el.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        });
+    </script>
+</body>
+</html>

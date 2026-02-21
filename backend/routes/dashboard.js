@@ -8,6 +8,8 @@ const MedicalProfile = require('../models/MedicalProfile');
 const IncidentReport = require('../models/IncidentReport');
 const { decryptData } = require('../services/incidentReport');
 
+// Dashboard routes for authority users - includes all-alerts endpoint for tab view
+
 // GET /api/dashboard/alerts - Get all active and dispatched alerts (authority JWT protected)
 router.get('/alerts', authenticateAuthority, async (req, res) => {
   try {
@@ -21,21 +23,21 @@ router.get('/alerts', authenticateAuthority, async (req, res) => {
       alerts.map(async (alert) => {
         // Find QRCode by token
         const qrCode = await QRCode.findOne({ token: alert.qrToken });
-        
+
         if (!qrCode) {
           return null; // Skip if QR code not found
         }
 
         // Find User by userId
         const user = await User.findById(qrCode.userId).select('name');
-        
+
         if (!user) {
           return null; // Skip if user not found
         }
 
         // Find MedicalProfile by userId
         const medicalProfile = await MedicalProfile.findOne({ userId: qrCode.userId });
-        
+
         if (!medicalProfile) {
           return null; // Skip if medical profile not found
         }
@@ -49,6 +51,7 @@ router.get('/alerts', authenticateAuthority, async (req, res) => {
         // Build alert object
         const alertData = {
           id: alert._id.toString(),
+          _id: alert._id.toString(),
           alertNumber: alert.alertNumber,
           location: {
             lat: alert.location.lat,
@@ -56,12 +59,14 @@ router.get('/alerts', authenticateAuthority, async (req, res) => {
           },
           timestamp: alert.timestamp,
           status: alert.status,
+          incidentReportId: alert.incidentReportId ? alert.incidentReportId.toString() : null,
           victim: {
             name: user.name,
             bloodType: medicalProfile.bloodType,
             allergies: medicalProfile.allergies,
             medications: medicalProfile.medications,
-            conditions: medicalProfile.conditions
+            conditions: medicalProfile.conditions,
+            profilePhoto: medicalProfile.profilePhoto || null
           },
           emergencyContacts: medicalProfile.emergencyContacts.map(contact => ({
             name: contact.name,
@@ -70,35 +75,43 @@ router.get('/alerts', authenticateAuthority, async (req, res) => {
           }))
         };
 
-        // Add incident report photo data if available
-        if (incidentReport && incidentReport.photo) {
-          // Decrypt the photo data before sending to frontend
-          const decryptedImageData = decryptData(incidentReport.photo.imageData);
-          
-          console.log(`Photo data for alert ${alert.alertNumber}:`, {
-            hasPhoto: !!incidentReport.photo,
-            hasImageData: !!incidentReport.photo.imageData,
-            imageDataLength: incidentReport.photo.imageData?.length || 0,
-            decryptedLength: decryptedImageData?.length || 0,
-            photoSize: incidentReport.photo.size,
-            format: incidentReport.photo.format
-          });
-          
+        // Add incident report data if available (photo and voice are independent)
+        if (incidentReport) {
           alertData.incidentReport = {
             id: incidentReport._id.toString(),
-            photo: {
+            location: {
+              coordinates: incidentReport.location?.coordinates,
+              accuracy: incidentReport.location?.accuracy
+            },
+            severity: incidentReport.severity || {
+              level: 'unknown',
+              confidence: 0
+            },
+            injuredCount: incidentReport.injuredCount || 0
+          };
+
+          // Add photo data if available
+          if (incidentReport.photo && incidentReport.photo.imageData) {
+            const decryptedImageData = decryptData(incidentReport.photo.imageData);
+            alertData.incidentReport.photo = {
               imageData: decryptedImageData,
               captureTimestamp: incidentReport.photo.captureTimestamp,
               format: incidentReport.photo.format,
               size: incidentReport.photo.size
-            },
-            location: {
-              coordinates: incidentReport.location.coordinates,
-              accuracy: incidentReport.location.accuracy
-            }
-          };
-        } else {
-          console.log(`No photo data for alert ${alert.alertNumber}`);
+            };
+          }
+
+          // Add voice note data if available
+          if (incidentReport.voiceNote && incidentReport.voiceNote.audioData) {
+            const decryptedAudioData = decryptData(incidentReport.voiceNote.audioData);
+            alertData.incidentReport.voiceNote = {
+              audioData: decryptedAudioData,
+              duration: incidentReport.voiceNote.duration,
+              format: incidentReport.voiceNote.format || 'audio/webm',
+              size: incidentReport.voiceNote.size,
+              recordTimestamp: incidentReport.voiceNote.recordTimestamp
+            };
+          }
         }
 
         return alertData;
@@ -125,6 +138,138 @@ router.get('/alerts', authenticateAuthority, async (req, res) => {
       error: {
         code: 'INTERNAL_SERVER_ERROR',
         message: 'Failed to fetch alerts'
+      }
+    });
+  }
+});
+
+// GET /api/dashboard/all-alerts - Get ALL alerts including resolved (authority JWT protected)
+router.get('/all-alerts', authenticateAuthority, async (req, res) => {
+  try {
+    // Query ALL EmergencyAlerts regardless of status
+    const alerts = await EmergencyAlert.find({}).sort({ timestamp: -1 }); // Sort by timestamp descending
+
+    // Populate qrToken to get user and medical profile
+    const populatedAlerts = await Promise.all(
+      alerts.map(async (alert) => {
+        // Find QRCode by token
+        const qrCode = await QRCode.findOne({ token: alert.qrToken });
+
+        if (!qrCode) {
+          return null; // Skip if QR code not found
+        }
+
+        // Find User by userId
+        const user = await User.findById(qrCode.userId).select('name');
+
+        if (!user) {
+          return null; // Skip if user not found
+        }
+
+        // Find MedicalProfile by userId
+        const medicalProfile = await MedicalProfile.findOne({ userId: qrCode.userId });
+
+        if (!medicalProfile) {
+          return null; // Skip if medical profile not found
+        }
+
+        // Find IncidentReport if linked
+        let incidentReport = null;
+        if (alert.incidentReportId) {
+          incidentReport = await IncidentReport.findById(alert.incidentReportId);
+        }
+
+        // Build alert object
+        const alertData = {
+          _id: alert._id.toString(),
+          alertNumber: alert.alertNumber,
+          location: {
+            lat: alert.location.lat,
+            lng: alert.location.lng
+          },
+          timestamp: alert.timestamp,
+          status: alert.status,
+          dispatchedAt: alert.dispatchedAt,
+          resolvedAt: alert.resolvedAt,
+          incidentReportId: alert.incidentReportId ? alert.incidentReportId.toString() : null,
+          victim: {
+            name: user.name,
+            bloodType: medicalProfile.bloodType,
+            allergies: medicalProfile.allergies,
+            medications: medicalProfile.medications,
+            conditions: medicalProfile.conditions,
+            profilePhoto: medicalProfile.profilePhoto || null
+          },
+          emergencyContacts: medicalProfile.emergencyContacts.map(contact => ({
+            name: contact.name,
+            phone: contact.phone,
+            relationship: contact.relationship
+          }))
+        };
+
+        // Add incident report data if available (photo and voice are independent)
+        if (incidentReport) {
+          alertData.incidentReport = {
+            id: incidentReport._id.toString(),
+            location: {
+              coordinates: incidentReport.location?.coordinates,
+              accuracy: incidentReport.location?.accuracy
+            },
+            severity: incidentReport.severity || {
+              level: 'unknown',
+              confidence: 0
+            },
+            injuredCount: incidentReport.injuredCount || 0
+          };
+
+          // Add photo data if available
+          if (incidentReport.photo && incidentReport.photo.imageData) {
+            const decryptedImageData = decryptData(incidentReport.photo.imageData);
+            alertData.incidentReport.photo = {
+              imageData: decryptedImageData,
+              captureTimestamp: incidentReport.photo.captureTimestamp,
+              format: incidentReport.photo.format,
+              size: incidentReport.photo.size
+            };
+          }
+
+          // Add voice note data if available
+          if (incidentReport.voiceNote && incidentReport.voiceNote.audioData) {
+            const decryptedAudioData = decryptData(incidentReport.voiceNote.audioData);
+            alertData.incidentReport.voiceNote = {
+              audioData: decryptedAudioData,
+              duration: incidentReport.voiceNote.duration,
+              format: incidentReport.voiceNote.format || 'audio/webm',
+              size: incidentReport.voiceNote.size,
+              recordTimestamp: incidentReport.voiceNote.recordTimestamp
+            };
+          }
+        }
+
+        return alertData;
+      })
+    );
+
+    // Filter out null values (alerts with missing data)
+    const validAlerts = populatedAlerts.filter(alert => alert !== null);
+
+    return res.status(200).json({
+      success: true,
+      alerts: validAlerts
+    });
+  } catch (error) {
+    const timestamp = new Date().toISOString();
+    console.error(`[${timestamp}] Error fetching all alerts:`, {
+      error: error.message,
+      stack: error.stack,
+      userId: req.user?.id,
+      context: 'GET /api/dashboard/all-alerts'
+    });
+    return res.status(500).json({
+      success: false,
+      error: {
+        code: 'INTERNAL_SERVER_ERROR',
+        message: 'Failed to fetch all alerts'
       }
     });
   }
@@ -161,12 +306,23 @@ router.patch('/alerts/:id/dispatch', authenticateAuthority, async (req, res) => 
 
     // Update status to "dispatched"
     alert.status = 'dispatched';
-    
+
     // Set dispatchedAt timestamp
     alert.dispatchedAt = new Date();
 
     // Save the updated alert
     await alert.save();
+
+    // 🔴 Real-time: Notify all authority dashboards
+    const { getIO } = require('../utils/socket');
+    const io = getIO();
+    if (io) {
+      io.to('authority-room').emit('alert-updated', {
+        alertNumber: alert.alertNumber,
+        status: 'dispatched',
+        timestamp: new Date().toISOString()
+      });
+    }
 
     // Return updated alert
     return res.status(200).json({
@@ -225,12 +381,23 @@ router.patch('/alerts/:id/resolve', authenticateAuthority, async (req, res) => {
 
     // Update status to "resolved"
     alert.status = 'resolved';
-    
+
     // Set resolvedAt timestamp
     alert.resolvedAt = new Date();
 
     // Save the updated alert
     await alert.save();
+
+    // 🔴 Real-time: Notify all authority dashboards
+    const { getIO } = require('../utils/socket');
+    const io = getIO();
+    if (io) {
+      io.to('authority-room').emit('alert-updated', {
+        alertNumber: alert.alertNumber,
+        status: 'resolved',
+        timestamp: new Date().toISOString()
+      });
+    }
 
     // Return updated alert
     return res.status(200).json({
