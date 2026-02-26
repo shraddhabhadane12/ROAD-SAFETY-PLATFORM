@@ -80,7 +80,7 @@ cd frontend && npm run dev
 - Pretrained on ImageNet
 - 3 severity levels: minor, moderate, severe
 - Model file: `ml-service/checkpoints/best_model.pkl` (90 MB)
-- Source: [VineetC137/Road-Accident-Severity-Detection-Model](https://github.com/VineetC137/Road-Accident-Severity-Detection-Model)
+-Road-Accident-Severity-Detection-Model)
 
 ## 🛠️ Tech Stack
 
@@ -140,7 +140,6 @@ See `SETUP-GUIDE.md` for detailed instructions.
 ## 🙏 Credits
 
 - PyTorch & TorchVision for ML framework
-- [VineetC137](https://github.com/VineetC137/Road-Accident-Severity-Detection-Model) for accident severity model
 - Twilio for SMS services
 - MongoDB Atlas for database
 - OpenStreetMap for mapping
@@ -151,4 +150,4 @@ MIT License - Educational/Research purposes
 
 ---
 
-**AISSMS Hackathon Team**
+**Road Safety Platform - Emergency Response System**
